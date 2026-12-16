@@ -1,0 +1,6 @@
+.skipLink {
+  position: fixed; top: -40px; left: 6px; z-index: 1000; opacity: 0;
+  background: var(--off-black); color: #fff; padding: 8px 12px; border-radius: 4px;
+  font-size: .9rem; font-weight: 500; text-decoration: none; transition: top .3s ease;
+}
+.skipLink:focus { top: 6px; opacity: 1; }

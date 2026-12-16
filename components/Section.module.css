@@ -1,0 +1,6 @@
+.section { max-width: 740px; margin: 0 auto; padding-left: var(--mobile-gutter); padding-right: var(--mobile-gutter); }
+.thin { max-width: 600px; }
+.verticalPadding { padding-top: 15vh; padding-bottom: 15vh; }
+@media (min-width: 768px) { .section { padding-left: 0; padding-right: 0; } }
+@media (min-width: 1024px) { .section { max-width: 900px; } .thin { max-width: 750px; } }
+@media (min-width: 1400px) { .section { max-width: 1000px; } .thin { max-width: 900px; } }

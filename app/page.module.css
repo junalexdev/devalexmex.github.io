@@ -1,0 +1,28 @@
+.page:focus { outline: none; }
+.aboutSection { padding-top: 15vh; padding-bottom: 15vh; }
+.aboutGrid { display: flex; flex-direction: column; gap: 2rem; }
+.imageContainer {
+  position: relative; width: 100%; max-width: 200px; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: rgba(0, 0, 0, .06); display: grid; place-items: center; flex-shrink: 0;
+}
+.aboutImage { object-fit: cover; }
+.initials { font-family: var(--font-serif), serif; font-size: 4rem; color: rgba(0, 0, 0, .4); }
+.name { margin-bottom: 2rem; }
+.socialsContainer { display: flex; gap: 1rem; flex-wrap: wrap; margin: 2rem 0 0; padding: 0; list-style: none; }
+.socialLink {
+  display: inline-flex; align-items: center; padding: 1rem; border: 1px solid var(--line);
+  border-radius: 50%; color: #000; transition: all .2s ease;
+}
+.socialLink:hover, .socialLink:focus-visible { background: var(--accent-tint); border-color: var(--accent-border); }
+.intro { padding-bottom: 3.5rem; margin: 0; }
+.bookGrid { display: grid; gap: 2rem; }
+.bookCover { position: relative; aspect-ratio: 2 / 3; border-radius: 1rem; overflow: hidden; }
+.bookCover img { object-fit: cover; }
+.ctas { margin-top: 1rem; }
+.inlineLink { color: inherit; text-decoration: underline; font-weight: 700; }
+@media (min-width: 768px) {
+  .aboutSection { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  .aboutGrid { display: grid; grid-template-columns: 200px 1fr; column-gap: 2rem; align-items: start; }
+  .bookGrid { grid-template-columns: 2fr 1fr; align-items: start; }
+  .intro { padding-bottom: 4rem; }
+}

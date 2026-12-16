@@ -1,0 +1,136 @@
+import Image from "next/image";
+import { Fragment } from "react";
+import StickyNav from "@/components/StickyNav";
+import Section from "@/components/Section";
+import SectionBlog from "@/components/SectionBlog";
+import SectionMedia from "@/components/SectionMedia";
+import AppLink from "@/components/AppLink";
+import ReadAloud from "@/components/ReadAloud";
+import SocialIcon from "@/components/SocialIcon";
+import { getAllPosts } from "@/lib/posts";
+import { navItems, site } from "@/lib/site";
+import styles from "./page.module.css";
+
+export const revalidate = 300; // ISR: la portada se regenera como máximo cada 5 min
+
+/** Convierte [texto](url) en enlaces dentro de un párrafo. */
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        return m ? (
+          <a key={i} href={m[2]} className={styles.inlineLink} target="_blank" rel="noopener noreferrer">{m[1]}</a>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        );
+      })}
+    </>
+  );
+}
+
+export default function Home() {
+  const posts = getAllPosts();
+  const { about, talk, book, bio, media, research } = site;
+  const initials = site.name.split(" ").filter((w) => !w.endsWith(".")).map((w) => w[0]).join("").slice(0, 2);
+
+  return (
+    <>
+      <StickyNav items={navItems()} />
+      <main id="main" className={styles.page}>
+        {/* Sobre mí */}
+        <Section id="about" padded={false} className={styles.aboutSection}>
+          <div className={styles.aboutGrid}>
+            <div className={styles.imageContainer}>
+              {about.photo ? (
+                <Image src={about.photo} alt={site.name} fill priority sizes="200px" className={styles.aboutImage} />
+              ) : (
+                <span className={styles.initials} aria-hidden>{initials}</span>
+              )}
+            </div>
+            <div id="about-text">
+              <h1 className={styles.name}>{site.name}</h1>
+              <ReadAloud targetId="about-text" />
+              <p>{about.intro}</p>
+              <ul className={styles.socialsContainer}>
+                {about.socials.map((s) => (
+                  <li key={s.kind}>
+                    <a className={styles.socialLink} href={s.href} target="_blank" rel="noopener noreferrer">
+                      <SocialIcon kind={s.kind} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Section>
+
+        {/* Escritos */}
+        <Section id="writing">
+          <h2>Escritos</h2>
+          <p className={styles.intro}>{site.writing.intro}</p>
+          <SectionBlog posts={posts} />
+        </Section>
+
+        {/* Charla */}
+        {talk && (
+          <Section id="talk">
+            <h2>{talk.title}</h2>
+            <ReadAloud targetId="talk" />
+            <p>{talk.text}</p>
+            <AppLink href={talk.cta.href} label={talk.cta.label} />
+          </Section>
+        )}
+
+        {/* Libro o proyecto */}
+        {book && (
+          <Section id="book">
+            <h2>{book.title}</h2>
+            <ReadAloud targetId="book" />
+            <div className={styles.bookGrid}>
+              <div>
+                {book.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+                <div className={styles.ctas}>
+                  {book.ctas.map((c) => <AppLink key={c.label} href={c.href} label={c.label} />)}
+                </div>
+              </div>
+              {book.image && (
+                <div className={styles.bookCover}>
+                  <Image src={book.image} alt={`Portada de ${book.title}`} fill sizes="(max-width: 768px) 100vw, 300px" />
+                </div>
+              )}
+            </div>
+          </Section>
+        )}
+
+        {/* Biografía */}
+        {bio.length > 0 && (
+          <Section id="bio">
+            <h2>Biografía</h2>
+            <ReadAloud targetId="bio" />
+            {bio.map((p, i) => <p key={i}><RichText text={p} /></p>)}
+          </Section>
+        )}
+
+        {/* Medios */}
+        {media.items.length > 0 && (
+          <Section id="media">
+            <h2>Medios</h2>
+            <p className={styles.intro}>{media.intro}</p>
+            <SectionMedia items={media.items} />
+          </Section>
+        )}
+
+        {/* Investigación */}
+        {research && (
+          <Section id="research">
+            <h2>Investigación</h2>
+            <p>{research.text}</p>
+            <AppLink href={research.cta.href} label={research.cta.label} />
+          </Section>
+        )}
+      </main>
+    </>
+  );
+}

@@ -1,0 +1,49 @@
+/* Diseño: fondo crema, serif editorial para títulos, grotesca para texto, acento naranja óxido. */
+:root {
+  --app-color: #f8f2ee;
+  --text-color: #000;
+  --off-black: #333231;
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --link-color: #c34109;
+  --link-color-lighter: #f09885;
+  --accent-tint: rgba(251, 77, 41, 0.05);
+  --accent-border: rgba(251, 77, 41, 0.2);
+  --line: rgba(0, 0, 0, 0.15);
+  --tag-color: rgba(0, 0, 0, 0.05);
+  --mobile-gutter: calc((100vw / 40) * 2);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+html { background: var(--app-color); scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  background: var(--app-color);
+  color: var(--text-color);
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+p { line-height: 1.6; margin-bottom: 1.5rem; }
+p:last-child { margin-bottom: 0; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+button, input, select { font: inherit; }
+h1, h2 { font-family: var(--font-serif), serif; font-weight: 400; line-height: 1.2; margin-bottom: 2rem; }
+h1 { font-size: clamp(2.5rem, 3.5vw, 3.5rem); }
+h2 { font-size: clamp(2rem, 3vw, 3rem); }
+h3, h4 { font-family: var(--font-sans), sans-serif; font-weight: 500; line-height: 1.4; }
+h3 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
+.smallText { font-size: clamp(1rem, 1.25vw, 1.25rem); }
+:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
+.buttonLoadMore {
+  width: 100%; height: 5rem; display: flex; align-items: center; justify-content: center;
+  font-weight: 500; font-size: 1rem; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--off-black); background: transparent; border: 1px solid var(--line); border-radius: .5rem;
+  cursor: pointer; transition: all .2s ease-in-out;
+}
+.buttonLoadMore:hover { color: var(--link-color); background: var(--accent-tint); border-color: var(--accent-border); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}

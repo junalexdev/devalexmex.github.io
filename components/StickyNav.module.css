@@ -1,0 +1,7 @@
+.stickyNav { position: fixed; left: 2rem; top: 50%; transform: translateY(-50%); z-index: 100; }
+.stickyNav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .25rem; }
+.navItem { color: #1c1c1c; opacity: .75; text-decoration: none; display: inline-block; transition: all .2s ease; }
+.navItem:hover { opacity: 1; font-weight: 500; color: #000; }
+.active { opacity: 1; color: #000; font-weight: 500; position: relative; padding-left: .5rem; }
+.active::before { content: "\00B7"; position: absolute; left: 0; top: 0; }
+@media (max-width: 1100px) { .stickyNav { display: none; } }
