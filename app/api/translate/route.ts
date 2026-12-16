@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { checkTranslateLimit, clientIp, sameOrigin } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -17,8 +18,15 @@ const LANGUAGES: Record<string, string> = {
   zh: "Simplified Chinese",
 };
 
+// Tope por petición: un lote del selector (40 bloques) de un artículo largo cabe de sobra.
+const MAX_TOTAL_CHARS = 40_000;
+
 const RequestSchema = z.object({
-  texts: z.array(z.string().max(8000)).min(1).max(60),
+  texts: z
+    .array(z.string().max(8000))
+    .min(1)
+    .max(40)
+    .refine((t) => t.reduce((n, s) => n + s.length, 0) <= MAX_TOTAL_CHARS, "Texto demasiado largo"),
   targetLang: z.string().refine((l) => l in LANGUAGES, "Idioma no soportado"),
 });
 
@@ -31,6 +39,9 @@ const client = new Anthropic();
 const cache = new Map<string, string[]>();
 
 export async function POST(req: Request) {
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "Origen no permitido" }, { status: 403 });
+  }
   const parsed = RequestSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ error: "Solicitud inválida" }, { status: 400 });
@@ -39,6 +50,19 @@ export async function POST(req: Request) {
   const key = `${targetLang}:${JSON.stringify(texts)}`;
   const hit = cache.get(key);
   if (hit) return NextResponse.json({ translations: hit });
+
+  // Solo las traducciones nuevas (las que cuestan) consumen del límite.
+  const limit = await checkTranslateLimit(clientIp(req));
+  if (!limit.ok) {
+    const error =
+      limit.scope === "ip"
+        ? "Llegaste al límite de traducciones. Intenta en unos minutos."
+        : "Se alcanzó el límite diario de traducciones del sitio. Intenta mañana.";
+    return NextResponse.json(
+      { error },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } },
+    );
+  }
 
   try {
     const response = await client.beta.messages.parse({

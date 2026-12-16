@@ -78,5 +78,8 @@ Sube el repositorio a GitHub e impórtalo en Vercel. No necesita configuración 
   persistente, guarda las traducciones en Vercel KV o similar.
 - Las peticiones a Claude incluyen `fallbacks: "default"`: si el modelo rechaza un texto,
   la API reintenta con otro modelo dentro de la misma llamada.
-- `/api/translate` no tiene límite de uso: antes de publicarlo, agrega rate limiting
-  (por ejemplo `@upstash/ratelimit`) para que nadie gaste tu crédito.
+- `/api/translate` está protegido (`lib/ratelimit.ts`): solo acepta peticiones del propio
+  sitio, hasta 40 000 caracteres por petición, 6 traducciones cada 10 minutos por visitante
+  y 300 al día en total. Las traducciones en caché no cuentan. Con Upstash Redis
+  (Vercel → *Storage* → *Upstash for Redis*) el conteo es global; sin él, se cuenta en
+  memoria por instancia, que es menos exacto.
