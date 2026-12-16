@@ -88,7 +88,7 @@ export default function LanguageSelector({ targetId }: { targetId: string }) {
           });
           if (!res.ok) {
             const body: { error?: string } = await res.json().catch(() => ({}));
-            throw new Error(res.status === 429 && body.error ? body.error : "No se pudo traducir");
+            throw new Error(body.error || "No se pudo traducir");
           }
           const data: { translations: string[] } = await res.json();
           translated.push(...data.translations);

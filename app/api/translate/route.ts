@@ -92,8 +92,8 @@ export async function POST(req: Request) {
     if (error instanceof Anthropic.RateLimitError) {
       return NextResponse.json({ error: "Demasiadas solicitudes, intenta en un momento." }, { status: 429 });
     }
-    if (error instanceof Anthropic.AuthenticationError) {
-      console.error("translate: credenciales de Anthropic inválidas o ausentes");
+    if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.CredentialsError) {
+      console.error("translate: falta ANTHROPIC_API_KEY o es inválida");
       return NextResponse.json({ error: "Traducción no configurada." }, { status: 503 });
     }
     if (error instanceof Anthropic.APIError) {
