@@ -8,7 +8,12 @@ export type Cta = { label: string; href: string };
 export type MediaItem = { date: string; text: string; type: "Audio" | "Video" | "Artículo"; href: string };
 
 export const site = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Orden: variable propia > dominio de producción que da Vercel > localhost en desarrollo.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
   name: "Ing. Alexander Atarama",
   description: "Sitio personal de Alexander Atarama: desarrollo, innovación y ciberseguridad.",
 
