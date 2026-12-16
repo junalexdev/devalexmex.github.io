@@ -3,7 +3,8 @@
  * Una sección se oculta sola si su valor es null o una lista vacía.
  */
 
-export type SocialKind = "x" | "linkedin" | "bluesky" | "threads" | "github" | "instagram" | "youtube" | "email";
+export type SocialKind =
+  | "x" | "linkedin" | "bluesky" | "threads" | "github" | "instagram" | "youtube" | "email" | "facebook" | "whatsapp";
 export type Cta = { label: string; href: string };
 export type MediaItem = { date: string; text: string; type: "Audio" | "Video" | "Artículo"; href: string };
 
@@ -15,15 +16,18 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
   name: "Ing. Alexander Atarama",
-  description: "Sitio personal de Alexander Atarama: desarrollo, innovación y ciberseguridad.",
+  description:
+    "Alexander Atarama, detrás de SoftHard México: desarrollo web, software a medida y soporte técnico en Cancún, Playa del Carmen y Tulum.",
 
   about: {
     photo: null as string | null, // p. ej. "/images/retrato.jpg" (cuadrada, en public/images)
-    intro: "Apasionado por el desarrollo, la innovación y la ciberseguridad.",
+    intro:
+      "Soy Alexander, la persona detrás de SoftHard México. Desarrollo sitios web, herramientas a medida y doy soporte técnico en Cancún, Playa del Carmen y Tulum. Apasionado por el desarrollo, la innovación y la ciberseguridad.",
     socials: [
-      { kind: "x", href: "https://x.com/" },
-      { kind: "linkedin", href: "https://www.linkedin.com/" },
-      { kind: "github", href: "https://github.com/" },
+      { kind: "linkedin", href: "https://www.linkedin.com/in/junalexdev" },
+      { kind: "github", href: "https://github.com/junalexdev" },
+      { kind: "facebook", href: "https://www.facebook.com/people/Softhard-Mexico/61593063435874/" },
+      { kind: "whatsapp", href: "https://wa.me/529844182187" },
     ] as { kind: SocialKind; href: string }[],
   },
 
@@ -31,44 +35,35 @@ export const site = {
     intro: "Mis artículos y opiniones más recientes.",
   },
 
-  talk: {
-    title: "Título de una charla o video destacado",
-    text: "Describe de qué trata la charla y por qué vale la pena verla.",
-    cta: { label: "Ver en YouTube", href: "https://www.youtube.com/" },
-  } as { title: string; text: string; cta: Cta } | null,
+  talk: null as { title: string; text: string; cta: Cta } | null,
 
+  /** Proyecto destacado (sección "Proyecto" del menú). */
   book: {
-    title: "Tu libro o proyecto principal",
+    title: "Boutique Living Uh May",
     paragraphs: [
-      "Primer párrafo: la idea central.",
-      "Segundo párrafo: por qué importa y para quién es.",
+      "Una presencia digital para conectar: el sitio inmobiliario de Francisco Uh May en Tulum, con información de terrenos, preguntas frecuentes, selector español/inglés y contacto directo por WhatsApp.",
+      "Hecho con HTML, CSS y JavaScript. Está publicado y su código es público.",
     ],
-    image: null as string | null, // portada, p. ej. "/images/portada.jpg"
+    image: null as string | null, // captura, p. ej. "/images/boutique-living.webp"
     ctas: [
-      { label: "Comprar", href: "https://example.com" },
-      { label: "Sitio web", href: "https://example.com" },
+      { label: "Ver sitio publicado", href: "https://boutiquelivinguhmaytulum.com/" },
+      { label: "Código en GitHub", href: "https://github.com/junalexdev/project_devtulum" },
     ] as Cta[],
   } as { title: string; paragraphs: string[]; image: string | null; ctas: Cta[] } | null,
 
   /** Biografía: admite enlaces con formato [texto](url). */
   bio: [
-    "Párrafo de biografía: trayectoria y logros principales.",
-    "Otro párrafo, por ejemplo sobre [tu empresa](https://example.com) o tus proyectos actuales.",
+    "Trabajo con una idea sencilla: la tecnología debe ayudarte a resolver un problema y ser fácil de entender. Desde una página web hasta una herramienta para tu negocio o la revisión de una computadora, el primer paso es escuchar lo que necesitas.",
+    "Con [SoftHard México](https://www.facebook.com/people/Softhard-Mexico/61593063435874/) ofrezco tres servicios: desarrollo web (sitios que presentan tu idea, se adaptan al celular y hacen sencillo el siguiente paso), software a medida (herramientas para organizar tareas y atender necesidades concretas de tu operación) y soporte técnico (revisión de fallas, mantenimiento y orientación clara).",
+    "Atiendo Cancún, Playa del Carmen y Tulum, de forma presencial o remota según el servicio. Para cotizar un proyecto o la revisión de un equipo, [escríbeme por WhatsApp](https://wa.me/529844182187).",
   ] as string[],
 
   media: {
     intro: "Una selección de entrevistas, podcasts y artículos en medios.",
-    items: [
-      { date: "2026-12-01", text: "Entrevista de ejemplo en un podcast sobre tecnología.", type: "Audio", href: "https://example.com" },
-      { date: "2026-11-20", text: "Artículo de ejemplo en un medio sobre tu trabajo.", type: "Artículo", href: "https://example.com" },
-      { date: "2026-11-02", text: "Video de ejemplo de una conferencia.", type: "Video", href: "https://example.com" },
-    ] as MediaItem[],
+    items: [] as MediaItem[],
   },
 
-  research: {
-    text: "Mis publicaciones académicas, artículos y citas.",
-    cta: { label: "Google Scholar", href: "https://scholar.google.com/" },
-  } as { text: string; cta: Cta } | null,
+  research: null as { text: string; cta: Cta } | null,
 };
 
 /** Menú lateral: solo las secciones que tienen contenido. */
@@ -77,7 +72,7 @@ export function navItems() {
     { id: "about", label: "Sobre mí", on: true },
     { id: "writing", label: "Escritos", on: true },
     { id: "talk", label: "Charla", on: !!site.talk },
-    { id: "book", label: "Libro", on: !!site.book },
+    { id: "book", label: "Proyecto", on: !!site.book },
     { id: "bio", label: "Biografía", on: site.bio.length > 0 },
     { id: "media", label: "Medios", on: site.media.items.length > 0 },
     { id: "research", label: "Investigación", on: !!site.research },
