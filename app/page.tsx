@@ -75,27 +75,64 @@ export default function Home() {
         {/* Sobre mí */}
         <Section id="about" padded={false} className={styles.aboutSection}>
           <div className={styles.aboutGrid}>
-            <div className={styles.imageContainer}>
-              {about.photo ? (
-                <Image src={about.photo} alt={`${site.name}, ${about.headline.toLowerCase()} en Cancún`} fill priority sizes="200px" className={styles.aboutImage} />
-              ) : (
-                <span className={styles.initials} aria-hidden>{initials}</span>
-              )}
-            </div>
-            <div id="about-text">
+            <div id="about-text" className={styles.aboutCopy}>
+              <p className={styles.availability} data-no-read>
+                <span className={styles.pulse} aria-hidden />
+                {about.availability}
+              </p>
               <h1 className={styles.name}>{site.name}</h1>
               <p className={styles.headline}>{about.headline}</p>
-              <ReadAloud targetId="about-text" />
-              <p>{about.intro}</p>
-              <ul className={styles.socialsContainer}>
-                {about.socials.map((s) => (
-                  <li key={s.kind}>
-                    <a className={styles.socialLink} href={s.href} target="_blank" rel="noopener noreferrer">
-                      <SocialIcon kind={s.kind} />
-                    </a>
-                  </li>
-                ))}
+              <p className={styles.statement}>
+                {about.statement.split(/\*([^*]+)\*/g).map((part, i) =>
+                  i % 2 ? <em key={i}>{part}</em> : <Fragment key={i}>{part}</Fragment>,
+                )}
+              </p>
+              <p className={styles.aboutIntro}>{about.intro}</p>
+              <ul className={styles.skills} aria-label="Servicios y tecnologías" data-no-read>
+                {about.skills.map((s) => <li key={s}>{s}</li>)}
               </ul>
+              <div className={styles.heroActions} data-no-read>
+                {about.ctas.map((c, i) => {
+                  const external = /^https?:/.test(c.href);
+                  return (
+                    <a
+                      key={c.label}
+                      href={c.href}
+                      className={i === 0 ? styles.buttonPrimary : styles.buttonSecondary}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {c.label} <span aria-hidden>{external ? "↗" : "↓"}</span>
+                    </a>
+                  );
+                })}
+              </div>
+              <div className={styles.heroFooter}>
+                <ul className={styles.socialsContainer} data-no-read>
+                  {about.socials.map((s) => (
+                    <li key={s.kind}>
+                      <a className={styles.socialLink} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.kind}>
+                        <SocialIcon kind={s.kind} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className={styles.listen}><ReadAloud targetId="about-text" /></div>
+              </div>
+            </div>
+            <div className={styles.photoWrap}>
+              <div className={styles.imageContainer}>
+                {about.photo ? (
+                  <Image src={about.photo} alt={`${site.name}, ${about.headline.toLowerCase()} en Cancún`} fill priority sizes="(max-width: 768px) 220px, 340px" className={styles.aboutImage} />
+                ) : (
+                  <span className={styles.initials} aria-hidden>{initials}</span>
+                )}
+              </div>
+              <span className={styles.shieldBadge} title="Desarrollo seguro" aria-hidden>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
             </div>
           </div>
         </Section>

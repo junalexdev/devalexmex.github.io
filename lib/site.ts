@@ -30,8 +30,16 @@ export const site = {
   about: {
     photo: "/images/perfil.jpeg" as string | null, // cuadrada, en public/images
     headline: "Desarrollador web y especialista en ciberseguridad",
+    availability: "Disponible para proyectos en Cancún, Playa del Carmen y Tulum",
+    /** Frase grande de la portada; lo que va entre *asteriscos* se resalta. */
+    statement: "Construyo páginas web y software *seguros* desde la primera línea de código.",
     intro:
-      "Creo páginas web y software a medida con seguridad desde el código para negocios en Cancún, Playa del Carmen y Tulum. Ingeniero al frente de SoftHard México.",
+      "Ingeniero al frente de SoftHard México: sitios web, sistemas a medida y soporte técnico para negocios en Quintana Roo, con ciberseguridad aplicada para proteger tus datos y los de tus clientes.",
+    skills: ["Desarrollo web", "Software a medida", "Ciberseguridad", "Next.js", "React", "TypeScript", "JavaScript"],
+    ctas: [
+      { label: "Cotiza tu proyecto", href: "https://wa.me/529844182187?text=Hola%20Alexander%2C%20quiero%20cotizar%20un%20proyecto" },
+      { label: "Ver proyecto", href: "#book" },
+    ] as Cta[],
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/in/junalexdev" },
       { kind: "github", href: "https://github.com/junalexdev" },
