@@ -35,8 +35,41 @@ export default function Home() {
   const { about, talk, book, bio, media, research } = site;
   const initials = site.name.split(" ").filter((w) => !w.endsWith(".")).map((w) => w[0]).join("").slice(0, 2);
 
+  // Datos estructurados para Google: quién eres, qué ofreces y dónde.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${site.url}/#person`,
+        name: "Alexander Atarama",
+        honorificPrefix: "Ing.",
+        jobTitle: about.headline,
+        url: site.url,
+        image: about.photo ? `${site.url}${about.photo}` : undefined,
+        knowsAbout: ["Desarrollo web", "Desarrollo de software", "Ciberseguridad", "Desarrollo seguro", "Soporte técnico"],
+        worksFor: { "@id": `${site.url}/#business` },
+        sameAs: about.socials.filter((s) => s.kind !== "whatsapp").map((s) => s.href),
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": `${site.url}/#business`,
+        name: "SoftHard México",
+        description: site.description,
+        url: site.url,
+        image: about.photo ? `${site.url}${about.photo}` : undefined,
+        telephone: "+529844182187",
+        founder: { "@id": `${site.url}/#person` },
+        address: { "@type": "PostalAddress", addressRegion: "Quintana Roo", addressCountry: "MX" },
+        areaServed: ["Cancún", "Playa del Carmen", "Tulum"].map((name) => ({ "@type": "City", name })),
+        knowsAbout: ["Desarrollo web", "Software a medida", "Ciberseguridad", "Soporte técnico"],
+      },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <StickyNav items={navItems()} />
       <main id="main" className={styles.page}>
         {/* Sobre mí */}
@@ -44,13 +77,14 @@ export default function Home() {
           <div className={styles.aboutGrid}>
             <div className={styles.imageContainer}>
               {about.photo ? (
-                <Image src={about.photo} alt={site.name} fill priority sizes="200px" className={styles.aboutImage} />
+                <Image src={about.photo} alt={`${site.name}, ${about.headline.toLowerCase()} en Cancún`} fill priority sizes="200px" className={styles.aboutImage} />
               ) : (
                 <span className={styles.initials} aria-hidden>{initials}</span>
               )}
             </div>
             <div id="about-text">
               <h1 className={styles.name}>{site.name}</h1>
+              <p className={styles.headline}>{about.headline}</p>
               <ReadAloud targetId="about-text" />
               <p>{about.intro}</p>
               <ul className={styles.socialsContainer}>

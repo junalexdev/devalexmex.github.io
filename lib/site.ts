@@ -16,13 +16,22 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
   name: "Ing. Alexander Atarama",
+  /** Título del navegador y de Google (≈60 caracteres). */
+  title: "Alexander Atarama | Desarrollador Web y Ciberseguridad en Cancún",
+  /** Descripción para Google y redes (≈155 caracteres). */
   description:
-    "Alexander Atarama, detrás de SoftHard México: desarrollo web, software a medida y soporte técnico en Cancún, Playa del Carmen y Tulum.",
+    "Desarrollador web y de software seguro en Cancún, Playa del Carmen y Tulum. Páginas web, sistemas a medida, ciberseguridad y soporte técnico. Cotiza hoy.",
+  keywords: [
+    "desarrollador web Cancún", "desarrollo de software a medida", "ciberseguridad", "desarrollo seguro",
+    "páginas web Playa del Carmen", "diseño web Tulum", "soporte técnico Cancún", "programador freelance Quintana Roo",
+    "SoftHard México",
+  ],
 
   about: {
-    photo: null as string | null, // p. ej. "/images/retrato.jpg" (cuadrada, en public/images)
+    photo: "/images/perfil.jpeg" as string | null, // cuadrada, en public/images
+    headline: "Desarrollador web y especialista en ciberseguridad",
     intro:
-      "Soy Alexander, la persona detrás de SoftHard México. Desarrollo sitios web, herramientas a medida y doy soporte técnico en Cancún, Playa del Carmen y Tulum. Apasionado por el desarrollo, la innovación y la ciberseguridad.",
+      "Creo páginas web y software a medida con seguridad desde el código para negocios en Cancún, Playa del Carmen y Tulum. Ingeniero al frente de SoftHard México.",
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/in/junalexdev" },
       { kind: "github", href: "https://github.com/junalexdev" },

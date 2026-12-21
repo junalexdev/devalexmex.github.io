@@ -11,10 +11,20 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "-
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s · ${site.name}` },
+  title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
-  openGraph: { type: "website", siteName: site.name, title: site.name, description: site.description },
-  twitter: { card: "summary_large_image" },
+  keywords: site.keywords,
+  authors: [{ name: "Alexander Atarama", url: site.url }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    locale: "es_MX",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    images: site.about.photo ? [{ url: site.about.photo, width: 611, height: 611, alt: site.name }] : undefined,
+  },
+  twitter: { card: "summary", title: site.title, description: site.description },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
