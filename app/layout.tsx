@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     images: site.about.photo ? [{ url: site.about.photo, width: 611, height: 611, alt: site.name }] : undefined,
   },
   twitter: { card: "summary", title: site.title, description: site.description },
+  ...(site.googleVerification ? { verification: { google: site.googleVerification } } : {}),
 };
 
 /** Color de la barra del navegador en el celular (azul de SoftHard México). */

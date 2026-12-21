@@ -16,6 +16,8 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
   name: "Ing. Alexander Atarama",
+  /** Código de Google Search Console (método "etiqueta HTML": solo el valor de content). */
+  googleVerification: "",
   /** WhatsApp: código de país + número, solo dígitos. */
   whatsapp: "529986547219",
   /** Título del navegador y de Google (≈60 caracteres). */

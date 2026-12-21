@@ -5,6 +5,11 @@ export const runtime = "nodejs";
 
 const RequestSchema = z.object({ text: z.string().min(1).max(5000) });
 
+/** El cliente consulta esto al cargar para saber si hay voz del servidor. */
+export function GET() {
+  return NextResponse.json({ enabled: Boolean(process.env.TTS_API_URL) });
+}
+
 /**
  * Proxy opcional a un servicio de voz (TTS_API_URL). Mantiene la clave en el servidor.
  * Si no está configurado responde 501 y el cliente usa la voz del navegador.
