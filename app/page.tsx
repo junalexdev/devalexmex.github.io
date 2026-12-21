@@ -62,7 +62,7 @@ export default function Home() {
         telephone: "+529986547219",
         founder: { "@id": `${site.url}/#person` },
         address: { "@type": "PostalAddress", addressRegion: "Quintana Roo", addressCountry: "MX" },
-        areaServed: ["Cancún", "Playa del Carmen", "Tulum"].map((name) => ({ "@type": "City", name })),
+        areaServed: [{ "@type": "Country", name: "México" }, { "@type": "Place", name: "Todo el mundo (servicio remoto)" }],
         knowsAbout: ["Desarrollo web", "Software a medida", "Ciberseguridad", "Soporte técnico"],
       },
     ],
@@ -113,7 +113,7 @@ export default function Home() {
             <div className={styles.photoWrap}>
               <div className={styles.imageContainer}>
                 {about.photo ? (
-                  <Image src={about.photo} alt={`${site.name}, ${about.headline.toLowerCase()} en Cancún`} fill priority sizes="(max-width: 768px) 220px, 340px" className={styles.aboutImage} />
+                  <Image src={about.photo} alt={`${site.name}, ${about.headline.toLowerCase()} en México`} fill priority sizes="(max-width: 768px) 220px, 340px" className={styles.aboutImage} />
                 ) : (
                   <span className={styles.initials} aria-hidden>{initials}</span>
                 )}

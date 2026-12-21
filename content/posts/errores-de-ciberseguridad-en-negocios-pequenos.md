@@ -6,7 +6,7 @@ tags: ["Ciberseguridad", "Negocios"]
 cta: "¿Quieres saber qué tan protegido está tu negocio? Escríbeme y revisamos juntos tus equipos, accesos y respaldos."
 ---
 
-Muchos dueños de negocios pequeños en México piensan que la ciberseguridad es solo para empresas grandes. Es justo al revés: los ataques suelen ser automáticos y buscan cualquier puerta abierta, sin importar el tamaño del negocio. Un restaurante, un consultorio o una renta vacacional en Cancún pueden perder información, dinero y clientes por errores que se evitan con pocos cambios. Estos son los **cinco errores de ciberseguridad más comunes en pymes** y cómo corregirlos.
+Muchos dueños de negocios pequeños en México piensan que la ciberseguridad es solo para empresas grandes. Es justo al revés: los ataques suelen ser automáticos y buscan cualquier puerta abierta, sin importar el tamaño del negocio. Un restaurante, un consultorio o una renta vacacional pueden perder información, dinero y clientes por errores que se evitan con pocos cambios. Estos son los **cinco errores de ciberseguridad más comunes en pymes** y cómo corregirlos.
 
 ## 1. Usar la misma contraseña para todo
 

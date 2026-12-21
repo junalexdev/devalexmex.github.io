@@ -94,7 +94,7 @@ export default async function ArticlePage({ params }: Props) {
           >
             Escríbeme por WhatsApp <span aria-hidden>↗</span>
           </a>
-          <p className={styles.ctaNote}>Atiendo en Cancún, Playa del Carmen y Tulum · Respuesta directa conmigo</p>
+          <p className={styles.ctaNote}>Atiendo en todo México y el mundo, de forma remota · Respuesta directa conmigo</p>
         </aside>
       </main>
     </>

@@ -1,12 +1,12 @@
 ---
-title: "¿Cuánto cuesta una página web en Cancún? Precios y qué incluye"
+title: "¿Cuánto cuesta una página web en México? Precios y qué incluye"
 date: "2026-12-20"
-description: "Qué determina el precio de una página web en Cancún, Playa del Carmen y Tulum, qué debe incluir tu cotización y qué costos extra revisar antes de contratar."
-tags: ["Desarrollo web", "Precios", "Cancún"]
+description: "Qué determina el precio de una página web en México, qué debe incluir tu cotización y qué costos extra revisar antes de contratar."
+tags: ["Desarrollo web", "Precios", "México"]
 cta: "¿Quieres saber cuánto costaría la página web de tu negocio? Cuéntame qué necesitas y te envío una cotización sin costo."
 ---
 
-¿Cuánto cuesta una página web en Cancún? Depende de lo que tu negocio necesita que haga. Una página de presentación con tus servicios y un botón de WhatsApp no cuesta lo mismo que un sitio con reservas, pagos en línea o dos idiomas. En esta guía te explico **qué determina el precio de una página web**, qué debe incluir una buena cotización y qué costos extra conviene revisar antes de contratar, ya sea en Cancún, Playa del Carmen o Tulum.
+¿Cuánto cuesta una página web en México? Depende de lo que tu negocio necesita que haga. Una página de presentación con tus servicios y un botón de WhatsApp no cuesta lo mismo que un sitio con reservas, pagos en línea o dos idiomas. En esta guía te explico **qué determina el precio de una página web**, qué debe incluir una buena cotización y qué costos extra conviene revisar antes de contratar, estés donde estés.
 
 ## ¿De qué depende el precio de una página web?
 
@@ -14,7 +14,7 @@ Estos son los factores que más mueven el precio:
 
 - **Número de secciones o páginas.** No es lo mismo una sola página con inicio, servicios y contacto que un sitio con diez páginas distintas.
 - **Diseño a medida o plantilla.** Una plantilla es más rápida y económica; un diseño a medida refleja mejor tu marca y te distingue de la competencia.
-- **Idiomas.** En Quintana Roo, muchos clientes son turistas. Un sitio en español e inglés requiere más trabajo, pero puede duplicar tu alcance.
+- **Idiomas.** Si atiendes turistas o vendes al extranjero, un sitio en español e inglés requiere más trabajo, pero puede duplicar tu alcance.
 - **Funciones especiales.** Formularios, reservas, catálogo de productos, pagos en línea o un panel para que tú mismo actualices el contenido.
 - **Contenido.** Si ya tienes textos y fotos, el proyecto avanza más rápido. Si hay que redactarlos o producir fotografías, se suma al costo.
 - **Seguridad y rendimiento.** Una página bien protegida y rápida requiere configuraciones adicionales, pero evita problemas costosos después.
@@ -70,6 +70,6 @@ Una página de presentación puede estar lista en pocos días si ya tienes el co
 
 Sí, si se construye con un panel de administración. También puedes delegar los cambios a tu desarrollador como parte del mantenimiento.
 
-### ¿Atiendes solo en Cancún?
+### ¿Trabajas solo con negocios de una ciudad?
 
-Atiendo negocios en Cancún, Playa del Carmen y Tulum, de forma presencial o remota.
+No. Trabajo de forma remota con negocios de todo México y de otros países: las reuniones, avances y entregas se hacen en línea.

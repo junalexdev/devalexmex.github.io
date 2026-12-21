@@ -19,24 +19,25 @@ export const site = {
   /** WhatsApp: código de país + número, solo dígitos. */
   whatsapp: "529986547219",
   /** Título del navegador y de Google (≈60 caracteres). */
-  title: "Alexander Atarama | Desarrollador Web y Ciberseguridad en Cancún",
+  title: "Alexander Atarama | Desarrollador Web y Ciberseguridad en México",
   /** Descripción para Google y redes (≈155 caracteres). */
   description:
-    "Desarrollador web y de software seguro en Cancún, Playa del Carmen y Tulum. Páginas web, sistemas a medida, ciberseguridad y soporte técnico. Cotiza hoy.",
+    "Desarrollador web y de software seguro en México, con proyectos remotos para todo el mundo. Páginas web, sistemas a medida y ciberseguridad. Cotiza hoy.",
   keywords: [
-    "desarrollador web Cancún", "desarrollo de software a medida", "ciberseguridad", "desarrollo seguro",
-    "páginas web Playa del Carmen", "diseño web Tulum", "soporte técnico Cancún", "programador freelance Quintana Roo",
+    "desarrollador web México", "desarrollo de software a medida", "ciberseguridad", "desarrollo seguro",
+    "páginas web para negocios", "diseño web profesional", "soporte técnico remoto", "programador freelance México",
+    "desarrollador web freelance", "web developer Mexico",
     "SoftHard México",
   ],
 
   about: {
     photo: "/images/perfil.jpeg" as string | null, // cuadrada, en public/images
     headline: "Desarrollador web y especialista en ciberseguridad",
-    availability: "Disponible para proyectos en Cancún, Playa del Carmen y Tulum",
+    availability: "Disponible en México y el mundo",
     /** Frase grande de la portada; lo que va entre *asteriscos* se resalta. */
     statement: "Construyo páginas web y software *seguros* desde la primera línea de código.",
     intro:
-      "Ingeniero al frente de SoftHard México: sitios web, sistemas a medida y soporte técnico para negocios en Quintana Roo, con ciberseguridad aplicada para proteger tus datos y los de tus clientes.",
+      "Ingeniero al frente de SoftHard México: sitios web, sistemas a medida y soporte técnico para negocios de todo México y otros países, con ciberseguridad aplicada para proteger tus datos y los de tus clientes.",
     skills: ["Desarrollo web", "Software a medida", "Ciberseguridad", "Next.js", "React", "TypeScript", "JavaScript"],
     ctas: [
       { label: "Cotiza tu proyecto", href: "https://wa.me/529986547219?text=Hola%20Alexander%2C%20quiero%20cotizar%20un%20proyecto" },
@@ -52,7 +53,7 @@ export const site = {
 
   writing: {
     intro:
-      "Guías prácticas sobre páginas web, ciberseguridad y tecnología para negocios en Cancún, Playa del Carmen y Tulum.",
+      "Guías prácticas sobre páginas web, ciberseguridad y tecnología para negocios en México y en cualquier parte del mundo.",
   },
 
   talk: null as { title: string; text: string; cta: Cta } | null,
@@ -75,7 +76,7 @@ export const site = {
   bio: [
     "Trabajo con una idea sencilla: la tecnología debe ayudarte a resolver un problema y ser fácil de entender. Desde una página web hasta una herramienta para tu negocio o la revisión de una computadora, el primer paso es escuchar lo que necesitas.",
     "Con [SoftHard México](https://www.facebook.com/people/Softhard-Mexico/61593063435874/) ofrezco tres servicios: desarrollo web (sitios que presentan tu idea, se adaptan al celular y hacen sencillo el siguiente paso), software a medida (herramientas para organizar tareas y atender necesidades concretas de tu operación) y soporte técnico (revisión de fallas, mantenimiento y orientación clara).",
-    "Atiendo Cancún, Playa del Carmen y Tulum, de forma presencial o remota según el servicio. Para cotizar un proyecto o la revisión de un equipo, [escríbeme por WhatsApp](https://wa.me/529986547219).",
+    "Trabajo de forma remota con negocios de todo México y de otros países. Para cotizar un proyecto o la revisión de un equipo, [escríbeme por WhatsApp](https://wa.me/529986547219).",
   ] as string[],
 
   media: {

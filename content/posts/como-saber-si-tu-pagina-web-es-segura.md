@@ -55,7 +55,7 @@ No te preocupes: la mayoría de estos puntos se corrigen rápido. Lo importante 
 3. Configurar respaldos automáticos.
 4. Cambiar contraseñas y activar la verificación en dos pasos.
 
-Si estás pensando en hacer una página nueva, conviene que la seguridad se contemple desde el inicio. Te explico qué revisar en [cuánto cuesta una página web en Cancún y qué debe incluir](/cuanto-cuesta-una-pagina-web-en-cancun). Y si quieres proteger también tu operación diaria, revisa estos [errores de ciberseguridad que cometen los negocios pequeños](/errores-de-ciberseguridad-en-negocios-pequenos).
+Si estás pensando en hacer una página nueva, conviene que la seguridad se contemple desde el inicio. Te explico qué revisar en [cuánto cuesta una página web en México y qué debe incluir](/cuanto-cuesta-una-pagina-web-en-mexico). Y si quieres proteger también tu operación diaria, revisa estos [errores de ciberseguridad que cometen los negocios pequeños](/errores-de-ciberseguridad-en-negocios-pequenos).
 
 ## Preguntas frecuentes
 
