@@ -6,6 +6,7 @@
 export type SocialKind =
   | "x" | "linkedin" | "bluesky" | "threads" | "github" | "instagram" | "youtube" | "email" | "facebook" | "whatsapp";
 export type Cta = { label: string; href: string };
+export type Project = { title: string; kind: string; description: string; tags: string[]; image?: string; ctas: Cta[] };
 export type MediaItem = { date: string; text: string; type: "Audio" | "Video" | "Artículo"; href: string };
 
 export const site = {
@@ -43,7 +44,7 @@ export const site = {
     skills: ["Desarrollo web", "Software a medida", "Ciberseguridad", "Next.js", "React", "TypeScript", "JavaScript"],
     ctas: [
       { label: "Cotiza tu proyecto", href: "https://wa.me/529986547219?text=Hola%20Alexander%2C%20quiero%20cotizar%20un%20proyecto" },
-      { label: "Ver proyecto", href: "#book" },
+      { label: "Ver proyectos", href: "#proyectos" },
     ] as Cta[],
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/in/junalexdev" },
@@ -54,25 +55,38 @@ export const site = {
   },
 
   writing: {
+    /** Artículos que se muestran en la portada; el resto queda en /escritos. */
+    homeLimit: 3,
     intro:
       "Guías prácticas sobre páginas web, ciberseguridad y tecnología para negocios en México y en cualquier parte del mundo.",
   },
 
   talk: null as { title: string; text: string; cta: Cta } | null,
 
-  /** Proyecto destacado (sección "Proyecto" del menú). */
-  book: {
-    title: "Boutique Living Uh May",
-    paragraphs: [
-      "Una presencia digital para conectar: el sitio inmobiliario de Francisco Uh May en Tulum, con información de terrenos, preguntas frecuentes, selector español/inglés y contacto directo por WhatsApp.",
-      "Hecho con HTML, CSS y JavaScript. Está publicado y su código es público.",
-    ],
-    image: null as string | null, // captura, p. ej. "/images/boutique-living.webp"
-    ctas: [
-      { label: "Ver sitio publicado", href: "https://boutiquelivinguhmaytulum.com/" },
-      { label: "Código en GitHub", href: "https://github.com/junalexdev/project_devtulum" },
-    ] as Cta[],
-  } as { title: string; paragraphs: string[]; image: string | null; ctas: Cta[] } | null,
+  /** Proyectos (sección "Proyectos"). El primero aparece primero. */
+  projects: [
+    {
+      title: "Hardware Guard",
+      kind: "Proyecto personal · Código abierto",
+      description:
+        "Herramienta de ciberseguridad que registra el hardware de tu computadora antes de llevarla al servicio técnico y, al recogerla, te dice si alguna pieza fue cambiada. Su modo vigilancia te avisa al celular en cuanto una pieza cambia. Un solo ejecutable, sin instalación y sin internet.",
+      tags: ["Rust", "Ciberseguridad", "Windows · Linux · macOS", "Licencia MIT"],
+      image: "/images/projects/hardware-guard-v2.jpg",
+      ctas: [{ label: "Código en GitHub", href: "https://github.com/junalexdev/hardware-guard" }],
+    },
+    {
+      title: "Boutique Living Uh May",
+      kind: "Proyecto para cliente · Sitio web",
+      description:
+        "Sitio inmobiliario para la venta de terrenos en Francisco Uh May, cerca de Tulum: información de los lotes, preguntas frecuentes, versión en español e inglés y contacto directo por WhatsApp.",
+      tags: ["HTML", "CSS", "JavaScript", "Español / inglés"],
+      image: "/images/projects/boutique-living-v1.jpg",
+      ctas: [
+        { label: "Ver sitio publicado", href: "https://boutiquelivinguhmaytulum.com/" },
+        { label: "Código en GitHub", href: "https://github.com/junalexdev/project_devtulum" },
+      ],
+    },
+  ] as Project[],
 
   /** Biografía: admite enlaces con formato [texto](url). */
   bio: [
@@ -100,7 +114,7 @@ export function navItems() {
     { id: "about", label: "Sobre mí", on: true },
     { id: "writing", label: "Escritos", on: true },
     { id: "talk", label: "Charla", on: !!site.talk },
-    { id: "book", label: "Proyecto", on: !!site.book },
+    { id: "proyectos", label: "Proyectos", on: site.projects.length > 0 },
     { id: "bio", label: "Biografía", on: site.bio.length > 0 },
     { id: "media", label: "Medios", on: site.media.items.length > 0 },
     { id: "research", label: "Investigación", on: !!site.research },

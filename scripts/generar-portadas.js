@@ -32,6 +32,15 @@ const icons = {
     <path d="M180 18 L318 70 V170 C318 258 258 318 180 345 C102 318 42 258 42 170 V70 Z" fill="${BLUE}" fill-opacity=".14" stroke="${CYAN}" stroke-width="12" stroke-linejoin="round"/>
     <path d="M180 62 L280 100 V172 C280 236 238 280 180 302 C122 280 80 236 80 172 V100 Z" fill="${BLUE}" fill-opacity=".35"/>
     <path d="M128 182 L168 222 L240 146" fill="none" stroke="${WHITE}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`,
+  chip: `
+    <rect x="70" y="70" width="220" height="220" rx="26" fill="${BLUE}" fill-opacity=".16" stroke="${CYAN}" stroke-width="12"/>
+    <rect x="120" y="120" width="120" height="120" rx="14" fill="${BLUE}" fill-opacity=".45" stroke="${WHITE}" stroke-width="6"/>
+    ${[110, 160, 210, 250].map((v) => `
+      <line x1="${v}" y1="20" x2="${v}" y2="70" stroke="${CYAN}" stroke-width="10" stroke-linecap="round"/>
+      <line x1="${v}" y1="290" x2="${v}" y2="340" stroke="${CYAN}" stroke-width="10" stroke-linecap="round"/>
+      <line x1="20" y1="${v}" x2="70" y2="${v}" stroke="${CYAN}" stroke-width="10" stroke-linecap="round"/>
+      <line x1="290" y1="${v}" x2="340" y2="${v}" stroke="${CYAN}" stroke-width="10" stroke-linecap="round"/>`).join("")}
+    <path d="M155 182 L174 201 L208 164" fill="none" stroke="${WHITE}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`,
   warning: `
     <path d="M180 22 L342 312 H18 Z" fill="${BLUE}" fill-opacity=".16" stroke="${CYAN}" stroke-width="12" stroke-linejoin="round"/>
     <rect x="166" y="112" width="28" height="118" rx="14" fill="${WHITE}"/>
@@ -90,14 +99,18 @@ const covers = [
     lines: ["¿Tu página web", "es segura?"], highlight: "segura?", subtitle: "7 señales y herramientas gratis" },
   { slug: "errores-de-ciberseguridad-en-negocios-pequenos", tag: "CIBERSEGURIDAD", icon: "warning",
     lines: ["5 errores de", "ciberseguridad"], highlight: "ciberseguridad", subtitle: "que cometen las pymes en México" },
+  // Proyectos (se guardan en public/images/projects)
+  { slug: "hardware-guard", dir: "projects", tag: "PROYECTO DE CÓDIGO ABIERTO", icon: "chip",
+    lines: ["Hardware", "Guard"], highlight: "Guard", subtitle: "Detecta si cambiaron piezas de tu PC" },
 ];
 
 (async () => {
-  const outDir = path.join(root, "public/images/posts");
-  fs.mkdirSync(outDir, { recursive: true });
+
   const logo = await sharp(path.join(root, "app/icon.png")).resize(50, 50).png().toBuffer();
   for (const c of covers) {
     const img = sharp(Buffer.from(svg(c))).composite([{ input: logo, left: 80, top: 594 }]);
+    const outDir = path.join(root, "public/images", c.dir ?? "posts");
+    fs.mkdirSync(outDir, { recursive: true });
     const out = path.join(outDir, `${c.slug}-v${VERSION}.jpg`);
     await img.jpeg({ quality: 86, mozjpeg: true }).toFile(out);
     if (process.argv[3]) await sharp(out).toFile(path.join(process.argv[3], `${c.slug}.png`));

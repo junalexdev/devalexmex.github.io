@@ -80,9 +80,24 @@
 }
 .socialLink:hover, .socialLink:focus-visible { background: var(--accent-tint); border-color: var(--accent-border); transform: translateY(-2px); }
 .intro { padding-bottom: 3.5rem; margin: 0; }
-.bookGrid { display: grid; gap: 2rem; }
-.bookCover { position: relative; aspect-ratio: 2 / 3; border-radius: 1rem; overflow: hidden; }
-.bookCover img { object-fit: cover; }
+.projectGrid { display: grid; gap: 2rem; }
+.projectCard {
+  display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 1.25rem; overflow: hidden;
+  background: rgba(255, 255, 255, .45); transition: transform .25s ease, box-shadow .25s ease;
+}
+.projectCard:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -26px rgba(0, 15, 38, .55); }
+.projectImage { position: relative; aspect-ratio: 16 / 9; background: #000f26; overflow: hidden; }
+.projectImage img { object-fit: cover; transition: transform .4s ease; }
+.projectCard:hover .projectImage img { transform: scale(1.03); }
+.projectBody { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+.projectKind { margin: 0 0 .5rem; font-size: .8rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--link-color); }
+.projectTitle { margin: 0 0 .75rem; font-size: clamp(1.4rem, 2.2vw, 1.75rem); }
+.projectText { font-size: 1rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+.projectTags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.projectTags li { padding: .2rem .65rem; border: 1px solid var(--line); border-radius: .4rem; font-size: .8rem; color: var(--off-black); background: var(--app-color); }
+.projectLinks { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: auto; }
+.projectLink { color: var(--link-color); font-size: .95rem; font-weight: 500; text-decoration: none; }
+.projectLink:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ctas { margin-top: 1rem; }
 .inlineLink { color: inherit; text-decoration: underline; font-weight: 700; }
 @media (max-width: 767px) {
@@ -99,6 +114,6 @@
   .aboutSection { padding-top: 6vh; padding-bottom: 6vh; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
   .aboutGrid { display: grid; grid-template-columns: 1fr auto; column-gap: 3.5rem; align-items: center; }
   .photoWrap { width: clamp(190px, 24vw, 320px); }
-  .bookGrid { grid-template-columns: 2fr 1fr; align-items: start; }
+  .projectGrid { grid-template-columns: 1fr 1fr; }
   .intro { padding-bottom: 4rem; }
 }

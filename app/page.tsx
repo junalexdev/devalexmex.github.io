@@ -32,7 +32,7 @@ function RichText({ text }: { text: string }) {
 
 export default function Home() {
   const posts = getAllPosts();
-  const { about, talk, book, bio, media, research } = site;
+  const { about, talk, projects, bio, media, research } = site;
   const initials = site.name.split(" ").filter((w) => !w.endsWith(".")).map((w) => w[0]).join("").slice(0, 2);
 
   // Datos estructurados para Google: quién eres, qué ofreces y dónde.
@@ -65,6 +65,21 @@ export default function Home() {
         areaServed: [{ "@type": "Country", name: "México" }, { "@type": "Place", name: "Todo el mundo (servicio remoto)" }],
         knowsAbout: ["Desarrollo web", "Software a medida", "Ciberseguridad", "Soporte técnico"],
       },
+      // Proyectos de software propios (los que tienen repositorio de código)
+      ...projects
+        .filter((p) => p.kind.includes("Código abierto"))
+        .map((p) => ({
+          "@type": "SoftwareApplication",
+          name: p.title,
+          description: p.description,
+          applicationCategory: "SecurityApplication",
+          operatingSystem: "Windows, Linux, macOS",
+          license: "https://opensource.org/licenses/MIT",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "MXN" },
+          image: p.image ? `${site.url}${p.image}` : undefined,
+          url: p.ctas[0]?.href,
+          author: { "@id": `${site.url}/#person` },
+        })),
     ],
   };
 
@@ -142,7 +157,10 @@ export default function Home() {
         <Section id="writing">
           <h2>Escritos</h2>
           <p className={styles.intro}>{site.writing.intro}</p>
-          <SectionBlog posts={posts} />
+          <SectionBlog posts={posts.slice(0, site.writing.homeLimit)} search={false} />
+          {posts.length > site.writing.homeLimit && (
+            <AppLink href="/escritos" label={`Ver todos los artículos (${posts.length})`} />
+          )}
         </Section>
 
         {/* Charla */}
@@ -155,23 +173,38 @@ export default function Home() {
           </Section>
         )}
 
-        {/* Libro o proyecto */}
-        {book && (
-          <Section id="book">
-            <h2>{book.title}</h2>
-            <ReadAloud targetId="book" />
-            <div className={styles.bookGrid}>
-              <div>
-                {book.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-                <div className={styles.ctas}>
-                  {book.ctas.map((c) => <AppLink key={c.label} href={c.href} label={c.label} />)}
-                </div>
-              </div>
-              {book.image && (
-                <div className={styles.bookCover}>
-                  <Image src={book.image} alt={`Portada de ${book.title}`} fill sizes="(max-width: 768px) 100vw, 300px" />
-                </div>
-              )}
+        {/* Proyectos */}
+        {projects.length > 0 && (
+          <Section id="proyectos">
+            <h2>Proyectos</h2>
+            <p className={styles.intro}>
+              Software y sitios web que he desarrollado, con la seguridad como parte del diseño.
+            </p>
+            <div className={styles.projectGrid}>
+              {projects.map((p) => (
+                <article key={p.title} className={styles.projectCard}>
+                  {p.image && (
+                    <div className={styles.projectImage}>
+                      <Image src={p.image} alt={`${p.title}: ${p.kind.toLowerCase()}`} fill sizes="(max-width: 768px) 100vw, 480px" />
+                    </div>
+                  )}
+                  <div className={styles.projectBody}>
+                    <p className={styles.projectKind}>{p.kind}</p>
+                    <h3 className={styles.projectTitle}>{p.title}</h3>
+                    <p className={styles.projectText}>{p.description}</p>
+                    <ul className={styles.projectTags} aria-label="Tecnologías">
+                      {p.tags.map((t) => <li key={t}>{t}</li>)}
+                    </ul>
+                    <div className={styles.projectLinks}>
+                      {p.ctas.map((c) => (
+                        <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className={styles.projectLink}>
+                          {c.label} <span aria-hidden>↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </Section>
         )}

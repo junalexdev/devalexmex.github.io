@@ -7,7 +7,7 @@ import styles from "./SectionBlog.module.css";
 
 const PAGE = 5;
 
-export default function SectionBlog({ posts }: { posts: PostMeta[] }) {
+export default function SectionBlog({ posts, search = true }: { posts: PostMeta[]; search?: boolean }) {
   const [visible, setVisible] = useState(PAGE);
   const [query, setQuery] = useState("");
 
@@ -21,6 +21,7 @@ export default function SectionBlog({ posts }: { posts: PostMeta[] }) {
 
   return (
     <>
+      {search && (
       <div className={styles.searchContainer}>
         <label htmlFor="blog-search" className={styles.srOnly}>Buscar artículos</label>
         <span className={styles.searchIcon} aria-hidden />
@@ -33,6 +34,7 @@ export default function SectionBlog({ posts }: { posts: PostMeta[] }) {
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
+      )}
       <div className={styles.blogPosts}>
         {shown.map((post) => (
           <div key={post.slug} className={styles.fadeInArticle}>
