@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import SkipLink from "@/components/SkipLink";
 import Analytics from "@/components/Analytics";
@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary", title: site.title, description: site.description },
 };
+
+/** Color de la barra del navegador en el celular (azul de SoftHard México). */
+export const viewport: Viewport = { themeColor: "#000f26" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

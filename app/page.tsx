@@ -56,6 +56,7 @@ export default function Home() {
         "@id": `${site.url}/#business`,
         name: "SoftHard México",
         description: site.description,
+        logo: `${site.url}/images/logo.jpg`,
         url: site.url,
         image: about.photo ? `${site.url}${about.photo}` : undefined,
         telephone: "+529986547219",
