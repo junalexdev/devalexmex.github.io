@@ -15,6 +15,7 @@ export type PostMeta = {
   tags: string[];
   externalUrl?: string; // si el artículo vive en otro medio
   image?: string;       // portada, p. ej. /images/mi-articulo.jpg
+  cta?: string;         // texto de la caja de contacto al final del artículo
   author: string;
 };
 
@@ -34,6 +35,7 @@ function toMeta(slug: string, data: Record<string, unknown>): PostMeta {
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     externalUrl: data.externalUrl ? String(data.externalUrl) : undefined,
     image: data.image ? String(data.image) : undefined,
+    cta: data.cta ? String(data.cta) : undefined,
     author: data.author ? String(data.author) : site.name,
   };
 }

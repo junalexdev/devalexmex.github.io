@@ -16,6 +16,8 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
   name: "Ing. Alexander Atarama",
+  /** WhatsApp: código de país + número, solo dígitos. */
+  whatsapp: "529986547219",
   /** Título del navegador y de Google (≈60 caracteres). */
   title: "Alexander Atarama | Desarrollador Web y Ciberseguridad en Cancún",
   /** Descripción para Google y redes (≈155 caracteres). */
@@ -49,7 +51,8 @@ export const site = {
   },
 
   writing: {
-    intro: "Mis artículos y opiniones más recientes.",
+    intro:
+      "Guías prácticas sobre páginas web, ciberseguridad y tecnología para negocios en Cancún, Playa del Carmen y Tulum.",
   },
 
   talk: null as { title: string; text: string; cta: Cta } | null,
@@ -82,6 +85,11 @@ export const site = {
 
   research: null as { text: string; cta: Cta } | null,
 };
+
+/** Enlace de WhatsApp con un mensaje ya escrito. */
+export function whatsappLink(text?: string) {
+  return `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}
 
 /** Menú lateral: solo las secciones que tienen contenido. */
 export function navItems() {

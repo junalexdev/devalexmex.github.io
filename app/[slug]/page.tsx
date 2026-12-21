@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import ReadAloud from "@/components/ReadAloud";
 import { formatDate } from "@/components/ArticleCard";
 import { getAllSlugs, getPost } from "@/lib/posts";
+import { site, whatsappLink } from "@/lib/site";
 import styles from "./page.module.css";
 
 export const revalidate = 300;
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.description,
+    keywords: post.tags,
     alternates: { canonical: `/${post.slug}` },
     openGraph: {
       type: "article", title: post.title, description: post.description, publishedTime: post.date,
@@ -34,8 +36,28 @@ export default async function ArticlePage({ params }: Props) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
 
+  const url = `${site.url}/${post.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    inLanguage: "es-MX",
+    keywords: post.tags.join(", "),
+    mainEntityOfPage: url,
+    url,
+    image: `${site.url}${post.image ?? site.about.photo ?? "/images/logo.jpg"}`,
+    author: { "@type": "Person", "@id": `${site.url}/#person`, name: "Alexander Atarama", url: site.url },
+    publisher: {
+      "@type": "Organization", "@id": `${site.url}/#business`, name: "SoftHard México",
+      logo: { "@type": "ImageObject", url: `${site.url}/images/logo.jpg` },
+    },
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Link href="/#writing" className={styles.back}>
         <span aria-hidden>←</span> Inicio
       </Link>
@@ -59,6 +81,21 @@ export default async function ArticlePage({ params }: Props) {
           <ReadAloud targetId="article-body" showSections />
           <div className={styles.markdown} dangerouslySetInnerHTML={{ __html: post.html }} />
         </div>
+        <aside className={styles.cta} data-no-read aria-labelledby="cta-title">
+          <p id="cta-title" className={styles.ctaTitle}>¿Quieres información completa para tu negocio?</p>
+          <p className={styles.ctaText}>
+            {post.cta ?? "Escríbeme y te explico, sin compromiso, cómo aplicar esto en tu caso."}
+          </p>
+          <a
+            className={styles.ctaButton}
+            href={whatsappLink(`Hola Alexander, leí tu artículo "${post.title}" y quiero más información.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escríbeme por WhatsApp <span aria-hidden>↗</span>
+          </a>
+          <p className={styles.ctaNote}>Atiendo en Cancún, Playa del Carmen y Tulum · Respuesta directa conmigo</p>
+        </aside>
       </main>
     </>
   );

@@ -98,7 +98,7 @@
 @media (min-width: 768px) {
   .aboutSection { padding-top: 6vh; padding-bottom: 6vh; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
   .aboutGrid { display: grid; grid-template-columns: 1fr auto; column-gap: 3.5rem; align-items: center; }
-  .photoWrap { width: clamp(190px, 26vw, 340px); }
+  .photoWrap { width: clamp(190px, 24vw, 320px); }
   .bookGrid { grid-template-columns: 2fr 1fr; align-items: start; }
   .intro { padding-bottom: 4rem; }
 }

@@ -39,6 +39,10 @@ export default function ArticleCard({ post }: { post: PostMeta }) {
           )}
         </h3>
         <p className={styles.description}>{post.description}</p>
+        {/* Toda la tarjeta ya es un enlace (el del título); esto solo lo hace evidente. */}
+        <span className={styles.readMore} aria-hidden>
+          {ext ? "Leer en el medio original" : "Leer artículo completo"} <span className={styles.arrow}>→</span>
+        </span>
       </div>
     </article>
   );

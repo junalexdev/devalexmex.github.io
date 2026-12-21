@@ -10,6 +10,14 @@
 .link { color: inherit; text-decoration: none; }
 .link::before { content: ""; position: absolute; inset: 0; z-index: 1; }
 .postLayout:hover .link { text-decoration: underline; }
+.readMore {
+  display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; padding: .55rem 1.1rem;
+  border: 1px solid var(--link-color-lighter); border-radius: 2rem; color: var(--link-color);
+  font-size: .9rem; font-weight: 500; transition: all .2s ease;
+}
+.arrow { transition: transform .2s ease; }
+.postLayout:hover .readMore { background: var(--link-color); border-color: var(--link-color); color: #fff; }
+.postLayout:hover .arrow { transform: translateX(3px); }
 .externalIcon { display: inline-block; margin-left: 7px; vertical-align: middle; }
 .description { font-size: 1rem; line-height: 1.5; color: var(--text-secondary); margin: 0; }
 @media (min-width: 768px) {
