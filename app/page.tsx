@@ -58,7 +58,7 @@ export default function Home() {
         description: site.description,
         url: site.url,
         image: about.photo ? `${site.url}${about.photo}` : undefined,
-        telephone: "+529844182187",
+        telephone: "+529986547219",
         founder: { "@id": `${site.url}/#person` },
         address: { "@type": "PostalAddress", addressRegion: "Quintana Roo", addressCountry: "MX" },
         areaServed: ["Cancún", "Playa del Carmen", "Tulum"].map((name) => ({ "@type": "City", name })),
@@ -106,19 +106,9 @@ export default function Home() {
                   );
                 })}
               </div>
-              <div className={styles.heroFooter}>
-                <ul className={styles.socialsContainer} data-no-read>
-                  {about.socials.map((s) => (
-                    <li key={s.kind}>
-                      <a className={styles.socialLink} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.kind}>
-                        <SocialIcon kind={s.kind} />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <div className={styles.listen}><ReadAloud targetId="about-text" /></div>
-              </div>
+              <div className={styles.listen}><ReadAloud targetId="about-text" /></div>
             </div>
+            <div className={styles.photoColumn}>
             <div className={styles.photoWrap}>
               <div className={styles.imageContainer}>
                 {about.photo ? (
@@ -133,6 +123,16 @@ export default function Home() {
                   <path d="M9 12l2 2 4-4" />
                 </svg>
               </span>
+            </div>
+              <ul className={styles.socialsContainer} data-no-read>
+                {about.socials.map((s) => (
+                  <li key={s.kind}>
+                    <a className={styles.socialLink} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.kind}>
+                      <SocialIcon kind={s.kind} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </Section>

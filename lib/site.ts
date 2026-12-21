@@ -37,14 +37,14 @@ export const site = {
       "Ingeniero al frente de SoftHard México: sitios web, sistemas a medida y soporte técnico para negocios en Quintana Roo, con ciberseguridad aplicada para proteger tus datos y los de tus clientes.",
     skills: ["Desarrollo web", "Software a medida", "Ciberseguridad", "Next.js", "React", "TypeScript", "JavaScript"],
     ctas: [
-      { label: "Cotiza tu proyecto", href: "https://wa.me/529844182187?text=Hola%20Alexander%2C%20quiero%20cotizar%20un%20proyecto" },
+      { label: "Cotiza tu proyecto", href: "https://wa.me/529986547219?text=Hola%20Alexander%2C%20quiero%20cotizar%20un%20proyecto" },
       { label: "Ver proyecto", href: "#book" },
     ] as Cta[],
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/in/junalexdev" },
       { kind: "github", href: "https://github.com/junalexdev" },
       { kind: "facebook", href: "https://www.facebook.com/people/Softhard-Mexico/61593063435874/" },
-      { kind: "whatsapp", href: "https://wa.me/529844182187" },
+      { kind: "whatsapp", href: "https://wa.me/529986547219" },
     ] as { kind: SocialKind; href: string }[],
   },
 
@@ -72,7 +72,7 @@ export const site = {
   bio: [
     "Trabajo con una idea sencilla: la tecnología debe ayudarte a resolver un problema y ser fácil de entender. Desde una página web hasta una herramienta para tu negocio o la revisión de una computadora, el primer paso es escuchar lo que necesitas.",
     "Con [SoftHard México](https://www.facebook.com/people/Softhard-Mexico/61593063435874/) ofrezco tres servicios: desarrollo web (sitios que presentan tu idea, se adaptan al celular y hacen sencillo el siguiente paso), software a medida (herramientas para organizar tareas y atender necesidades concretas de tu operación) y soporte técnico (revisión de fallas, mantenimiento y orientación clara).",
-    "Atiendo Cancún, Playa del Carmen y Tulum, de forma presencial o remota según el servicio. Para cotizar un proyecto o la revisión de un equipo, [escríbeme por WhatsApp](https://wa.me/529844182187).",
+    "Atiendo Cancún, Playa del Carmen y Tulum, de forma presencial o remota según el servicio. Para cotizar un proyecto o la revisión de un equipo, [escríbeme por WhatsApp](https://wa.me/529986547219).",
   ] as string[],
 
   media: {
