@@ -3,6 +3,7 @@ title: "¿Cuánto cuesta una página web en México? Precios y qué incluye"
 date: "2026-12-20"
 description: "Qué determina el precio de una página web en México, qué debe incluir tu cotización y qué costos extra revisar antes de contratar."
 tags: ["Desarrollo web", "Precios", "México"]
+image: "/images/posts/cuanto-cuesta-una-pagina-web-en-mexico.jpg"
 cta: "¿Quieres saber cuánto costaría la página web de tu negocio? Cuéntame qué necesitas y te envío una cotización sin costo."
 ---
 

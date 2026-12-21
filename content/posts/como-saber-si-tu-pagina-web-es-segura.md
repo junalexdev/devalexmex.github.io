@@ -3,6 +3,7 @@ title: "Cómo saber si la página web de tu negocio es segura: 7 señales"
 date: "2026-12-19"
 description: "Siete señales para revisar si la página web de tu negocio es segura, con herramientas gratuitas y qué hacer si encuentras un problema."
 tags: ["Ciberseguridad", "Desarrollo web"]
+image: "/images/posts/como-saber-si-tu-pagina-web-es-segura.jpg"
 cta: "¿Quieres que revise la seguridad de tu página web? Escríbeme y te digo qué encontré y cómo corregirlo."
 ---
 

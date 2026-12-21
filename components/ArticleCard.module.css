@@ -1,7 +1,11 @@
 .postLayout { position: relative; display: flex; flex-direction: column; padding-bottom: 1.5rem; cursor: pointer; }
-.imageContainer { position: relative; width: 100%; padding-top: 56.25%; border-radius: 1rem; overflow: hidden; }
+.imageContainer {
+  position: relative; width: 100%; padding-top: 56.25%; border-radius: 1rem; overflow: hidden;
+  background: #000f26; box-shadow: 0 14px 30px -18px rgba(0, 15, 38, .55);
+}
 .imageContainer:empty { display: none; }
-.image { object-fit: cover; }
+.image { object-fit: cover; transition: transform .4s ease; }
+.postLayout:hover .image { transform: scale(1.04); }
 .content { flex: 1; }
 .meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; padding-top: 1rem; }
 .author { font-family: var(--font-serif), serif; font-size: 1rem; }
@@ -23,7 +27,7 @@
 @media (min-width: 768px) {
   .postLayout { flex-direction: row; align-items: flex-start; }
   .imageContainer { width: 33.33%; padding-top: 16.875%; flex-shrink: 0; display: block; }
-  .imageContainer:empty { display: block; } /* conserva la columna para alinear como el diseño */
+  .imageContainer:empty { display: block; background: transparent; box-shadow: none; } /* conserva la columna para alinear */
   .content { width: 66.66%; margin-left: 2rem; }
   .meta { padding-top: 0; }
   .title { padding-bottom: .5rem; }

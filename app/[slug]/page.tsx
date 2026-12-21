@@ -27,8 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/${post.slug}` },
     openGraph: {
       type: "article", title: post.title, description: post.description, publishedTime: post.date,
-      ...(post.image ? { images: [post.image] } : {}),
+      ...(post.image ? { images: [{ url: post.image, width: 1200, height: 675, alt: post.title }] } : {}),
     },
+    ...(post.image ? { twitter: { card: "summary_large_image", title: post.title, description: post.description, images: [post.image] } } : {}),
   };
 }
 
@@ -64,7 +65,7 @@ export default async function ArticlePage({ params }: Props) {
       <main id="main" className={styles.article}>
         {post.image && (
           <div className={styles.cover}>
-            <Image src={post.image} alt="" fill priority sizes="(max-width: 900px) 100vw, 750px" />
+            <Image src={post.image} alt={post.title} fill priority sizes="(max-width: 900px) 100vw, 750px" />
           </div>
         )}
         <div className={styles.meta} data-no-read>

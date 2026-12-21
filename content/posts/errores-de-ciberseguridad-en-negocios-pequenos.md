@@ -3,6 +3,7 @@ title: "5 errores de ciberseguridad que cometen los negocios pequeños en Méxic
 date: "2026-12-18"
 description: "Los errores de ciberseguridad más comunes en pymes de México y cómo evitarlos: contraseñas, actualizaciones, respaldos, fraudes por WhatsApp y redes Wi-Fi."
 tags: ["Ciberseguridad", "Negocios"]
+image: "/images/posts/errores-de-ciberseguridad-en-negocios-pequenos.jpg"
 cta: "¿Quieres saber qué tan protegido está tu negocio? Escríbeme y revisamos juntos tus equipos, accesos y respaldos."
 ---
 
