@@ -11,6 +11,7 @@ export type PostMeta = {
   slug: string;
   title: string;
   date: string; // ISO yyyy-mm-dd
+  updated?: string; // última revisión, ISO yyyy-mm-dd
   description: string;
   tags: string[];
   externalUrl?: string; // si el artículo vive en otro medio
@@ -31,6 +32,7 @@ function toMeta(slug: string, data: Record<string, unknown>): PostMeta {
     slug,
     title: String(data.title ?? slug),
     date: String(data.date ?? "1970-01-01"),
+    updated: data.updated ? String(data.updated) : undefined,
     description: String(data.description ?? ""),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     externalUrl: data.externalUrl ? String(data.externalUrl) : undefined,

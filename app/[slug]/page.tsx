@@ -21,12 +21,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return {};
   return {
-    title: post.title,
+    title: { absolute: post.title }, // completo en Google, sin el nombre al final
     description: post.description,
     keywords: post.tags,
     alternates: { canonical: `/${post.slug}` },
     openGraph: {
       type: "article", title: post.title, description: post.description, publishedTime: post.date,
+      ...(post.updated ? { modifiedTime: post.updated } : {}),
       ...(post.image ? { images: [{ url: post.image, width: 1200, height: 675, alt: post.title }] } : {}),
     },
     ...(post.image ? { twitter: { card: "summary_large_image", title: post.title, description: post.description, images: [post.image] } } : {}),
@@ -44,6 +45,7 @@ export default async function ArticlePage({ params }: Props) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
+    dateModified: post.updated ?? post.date,
     inLanguage: "es-MX",
     keywords: post.tags.join(", "),
     mainEntityOfPage: url,
@@ -69,7 +71,12 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         )}
         <div className={styles.meta} data-no-read>
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          <span>
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.updated && post.updated !== post.date && (
+              <span className={styles.updated}> · Actualizado el <time dateTime={post.updated}>{formatDate(post.updated)}</time></span>
+            )}
+          </span>
           <span className={styles.metaRight}>
             {post.externalUrl && (
               <a href={post.externalUrl} className={styles.source} target="_blank" rel="noopener noreferrer">Fuente</a>

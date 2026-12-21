@@ -7,6 +7,8 @@ const sharp = require("sharp");
 const fs = require("fs");
 
 const W = 1200, H = 675;
+// Súbelo al cambiar el diseño: el nombre nuevo evita que navegadores y Vercel muestren la portada anterior.
+const VERSION = 2;
 const NAVY = "#000f26", BLUE = "#1a6dff", CYAN = "#3fa9ff", WHITE = "#ffffff";
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -83,11 +85,11 @@ function svg({ tag, lines, highlight, subtitle, icon }) {
 
 const covers = [
   { slug: "cuanto-cuesta-una-pagina-web-en-mexico", tag: "DESARROLLO WEB", icon: "price",
-    lines: ["¿Cuánto cuesta una", "página web?"], highlight: "página web?", subtitle: "Precios y qué incluye en México" },
+    lines: ["¿Cuánto cuesta una", "página web", "en México?"], highlight: "página web", subtitle: "Precios 2027 y qué incluye" },
   { slug: "como-saber-si-tu-pagina-web-es-segura", tag: "CIBERSEGURIDAD", icon: "shield",
-    lines: ["¿La página web de", "tu negocio", "es segura?"], highlight: "segura?", subtitle: "7 señales para revisarla hoy" },
+    lines: ["¿Tu página web", "es segura?"], highlight: "segura?", subtitle: "7 señales y herramientas gratis" },
   { slug: "errores-de-ciberseguridad-en-negocios-pequenos", tag: "CIBERSEGURIDAD", icon: "warning",
-    lines: ["5 errores de", "ciberseguridad"], highlight: "ciberseguridad", subtitle: "que cometen los negocios pequeños" },
+    lines: ["5 errores de", "ciberseguridad"], highlight: "ciberseguridad", subtitle: "que cometen las pymes en México" },
 ];
 
 (async () => {
@@ -96,7 +98,7 @@ const covers = [
   const logo = await sharp(path.join(root, "app/icon.png")).resize(50, 50).png().toBuffer();
   for (const c of covers) {
     const img = sharp(Buffer.from(svg(c))).composite([{ input: logo, left: 80, top: 594 }]);
-    const out = path.join(outDir, `${c.slug}.jpg`);
+    const out = path.join(outDir, `${c.slug}-v${VERSION}.jpg`);
     await img.jpeg({ quality: 86, mozjpeg: true }).toFile(out);
     if (process.argv[3]) await sharp(out).toFile(path.join(process.argv[3], `${c.slug}.png`));
     console.log(out, fs.statSync(out).size);

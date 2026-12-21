@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((p) => !p.externalUrl)
       .map((p) => ({
         url: `${site.url}/${p.slug}`,
-        lastModified: new Date(p.date),
+        lastModified: new Date(p.updated ?? p.date),
         changeFrequency: "monthly" as const,
         priority: 0.7,
       })),
