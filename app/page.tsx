@@ -7,8 +7,9 @@ import SectionMedia from "@/components/SectionMedia";
 import AppLink from "@/components/AppLink";
 import ReadAloud from "@/components/ReadAloud";
 import SocialIcon from "@/components/SocialIcon";
+import VideoIntro from "@/components/VideoIntro";
 import { getAllPosts } from "@/lib/posts";
-import { navItems, site } from "@/lib/site";
+import { hasVideo, navItems, site } from "@/lib/site";
 import styles from "./page.module.css";
 
 export const revalidate = 300; // ISR: la portada se regenera como máximo cada 5 min
@@ -33,6 +34,10 @@ function RichText({ text }: { text: string }) {
 export default function Home() {
   const posts = getAllPosts();
   const { about, talk, projects, bio, media, research } = site;
+  const { video } = site;
+  // Sin video, la sección solo aparece en desarrollo para ver el espacio reservado.
+  const showVideo = hasVideo() || process.env.NODE_ENV !== "production";
+  const videoPoster = video.poster || (video.youtubeId ? `https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg` : `${site.url}${about.photo}`);
   const initials = site.name.split(" ").filter((w) => !w.endsWith(".")).map((w) => w[0]).join("").slice(0, 2);
 
   // Datos estructurados para Google: quién eres, qué ofreces y dónde.
@@ -65,6 +70,22 @@ export default function Home() {
         areaServed: [{ "@type": "Country", name: "México" }, { "@type": "Place", name: "Todo el mundo (servicio remoto)" }],
         knowsAbout: ["Desarrollo web", "Software a medida", "Ciberseguridad", "Soporte técnico"],
       },
+      // Video de presentación (aparece en los resultados de video de Google)
+      ...(hasVideo() && video.uploadDate
+        ? [{
+            "@type": "VideoObject",
+            name: video.title,
+            description: video.description,
+            thumbnailUrl: videoPoster.startsWith("http") ? videoPoster : `${site.url}${videoPoster}`,
+            uploadDate: video.uploadDate,
+            inLanguage: "es-MX",
+            ...(video.isoDuration ? { duration: video.isoDuration } : {}),
+            ...(video.youtubeId
+              ? { embedUrl: `https://www.youtube.com/embed/${video.youtubeId}` }
+              : { contentUrl: `${site.url}${video.src}` }),
+            author: { "@id": `${site.url}/#person` },
+          }]
+        : []),
       // Proyectos de software propios (los que tienen repositorio de código)
       ...projects
         .filter((p) => p.kind.includes("Código abierto"))
@@ -152,6 +173,21 @@ export default function Home() {
             </div>
           </div>
         </Section>
+
+        {/* Video de presentación */}
+        {showVideo && (
+          <Section id="conoceme">
+            <h2>Conóceme en un minuto</h2>
+            <p className={styles.intro}>{video.description}</p>
+            <VideoIntro
+              title={video.title}
+              youtubeId={video.youtubeId || undefined}
+              src={video.src || undefined}
+              poster={video.poster || undefined}
+              duration={video.duration || undefined}
+            />
+          </Section>
+        )}
 
         {/* Escritos */}
         <Section id="writing">

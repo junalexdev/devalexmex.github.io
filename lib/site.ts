@@ -54,6 +54,22 @@ export const site = {
     ] as { kind: SocialKind; href: string }[],
   },
 
+  /**
+   * Video de presentación (sección "Conóceme"). Llena youtubeId O src; mientras ambos estén vacíos,
+   * la sección solo se ve en desarrollo (npm run dev), nunca en el sitio publicado.
+   */
+  video: {
+    title: "Conoce a Alexander Atarama, desarrollador web y especialista en ciberseguridad",
+    description:
+      "En un minuto te cuento quién soy, cómo trabajo y cómo desarrollo páginas web y software seguros para negocios de todo México y el mundo.",
+    youtubeId: "",
+    src: "", // p. ej. "/videos/presentacion.mp4"
+    poster: "" as string, // opcional, p. ej. "/images/video-portada.jpg"
+    duration: "", // visible, p. ej. "1:10"
+    isoDuration: "", // para Google, p. ej. "PT1M10S"
+    uploadDate: "", // AAAA-MM-DD
+  },
+
   writing: {
     /** Artículos que se muestran en la portada; el resto queda en /escritos. */
     homeLimit: 3,
@@ -108,10 +124,16 @@ export function whatsappLink(text?: string) {
   return `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
 
+/** ¿Ya hay video cargado? */
+export function hasVideo() {
+  return Boolean(site.video.youtubeId || site.video.src);
+}
+
 /** Menú lateral: solo las secciones que tienen contenido. */
 export function navItems() {
   const items = [
     { id: "about", label: "Sobre mí", on: true },
+    { id: "conoceme", label: "Video", on: hasVideo() },
     { id: "writing", label: "Escritos", on: true },
     { id: "talk", label: "Charla", on: !!site.talk },
     { id: "proyectos", label: "Proyectos", on: site.projects.length > 0 },
