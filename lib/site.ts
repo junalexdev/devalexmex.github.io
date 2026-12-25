@@ -7,6 +7,8 @@ export type SocialKind =
   | "x" | "linkedin" | "bluesky" | "threads" | "github" | "instagram" | "youtube" | "email" | "facebook" | "whatsapp";
 export type Cta = { label: string; href: string };
 export type Project = { title: string; kind: string; description: string; tags: string[]; image?: string; ctas: Cta[] };
+export type Experience = { role: string; company: string; place: string; period: string; start: string; end?: string; summary: string; highlights: string[]; tags: string[] };
+export type Certification = { name: string; issuer: string; date: string };
 export type MediaItem = { date: string; text: string; type: "Audio" | "Video" | "Artículo"; href: string };
 
 export const site = {
@@ -104,6 +106,51 @@ export const site = {
     },
   ] as Project[],
 
+  /** Experiencia (sección "Experiencia"). La más reciente primero; end vacío = actualidad. */
+  experience: [
+    {
+      role: "Técnico de Soporte y Desarrollador Web (Freelance)",
+      company: "SoftHard México",
+      place: "Remoto · México y el mundo",
+      period: "07/2026 – Actualidad",
+      start: "2026-07",
+      summary:
+        "Soporte técnico, desarrollo web y ciberseguridad para negocios: desde el análisis de la necesidad hasta la implementación y las pruebas.",
+      highlights: [
+        "Soporte remoto de Windows, software, controladores y redes.",
+        "Implementación y configuración de CCTV.",
+        "Gestión de identidades y accesos con Microsoft Entra ID y Microsoft 365.",
+        "Aplicaciones web con PHP, Laravel, React, MySQL y APIs REST.",
+      ],
+      tags: ["Soporte técnico", "Desarrollo web", "Microsoft 365", "CCTV"],
+    },
+    {
+      role: "Técnico de Soporte de Sistemas · Hotelería",
+      company: "Hotel Colonial Playa del Carmen",
+      place: "Playa del Carmen, Quintana Roo",
+      period: "02/2024 – 07/2026",
+      start: "2024-02",
+      end: "2026-07",
+      summary:
+        "Más de 2 años dando soporte de sistemas a todos los departamentos del hotel, con prioridad a las áreas en contacto directo con huéspedes, para que la operación hotelera no se detenga.",
+      highlights: [
+        "Uso y soporte a usuarios de Oracle OPERA PMS (reservaciones y recepción) y Oracle MICROS POS (punto de venta).",
+        "Odoo ERP durante 1 año y 3 meses para la gestión de las operaciones del hotel.",
+        "Infraestructura de TI: estaciones de trabajo, redes LAN y Wi-Fi, impresoras y periféricos; mantenimiento preventivo y correctivo.",
+        "Cuentas y accesos con Active Directory, incidencias en sistema de tickets y respaldos de bases de datos SQL.",
+        "Pruebas básicas de seguridad, capacitación a usuarios y mantenimiento del sitio web del hotel.",
+      ],
+      tags: ["Oracle OPERA PMS", "Oracle MICROS POS", "Odoo ERP", "Active Directory", "Redes LAN/Wi-Fi"],
+    },
+  ] as Experience[],
+
+  /** Certificaciones (dentro de la sección "Experiencia"). */
+  certifications: [
+    { name: "CCNA (Cisco Certified Network Associate)", issuer: "Cisco", date: "2026-02" },
+    { name: "CompTIA Security+", issuer: "CompTIA", date: "2025-07" },
+    { name: "Microsoft Security, Compliance, and Identity Fundamentals (SC-900)", issuer: "Microsoft", date: "2025-04" },
+  ] as Certification[],
+
   /** Biografía: admite enlaces con formato [texto](url). */
   bio: [
     "Trabajo con una idea sencilla: la tecnología debe ayudarte a resolver un problema y ser fácil de entender. Desde una página web hasta una herramienta para tu negocio o la revisión de una computadora, el primer paso es escuchar lo que necesitas.",
@@ -137,6 +184,7 @@ export function navItems() {
     { id: "writing", label: "Escritos", on: true },
     { id: "talk", label: "Charla", on: !!site.talk },
     { id: "proyectos", label: "Proyectos", on: site.projects.length > 0 },
+    { id: "experiencia", label: "Experiencia", on: site.experience.length > 0 },
     { id: "bio", label: "Biografía", on: site.bio.length > 0 },
     { id: "media", label: "Medios", on: site.media.items.length > 0 },
     { id: "research", label: "Investigación", on: !!site.research },

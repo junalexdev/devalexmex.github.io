@@ -117,3 +117,14 @@
   .projectGrid { grid-template-columns: 1fr 1fr; }
   .intro { padding-bottom: 4rem; }
 }
+
+/* Experiencia */
+.timeline { margin: 0; padding: 0 0 0 1.5rem; list-style: none; border-left: 2px solid var(--line); }
+.timelineItem { position: relative; padding: 0 0 2.5rem; }
+.timelineItem::before { content: ""; position: absolute; left: calc(-1.5rem - 7px); top: .3rem; width: 12px; height: 12px; border-radius: 50%; background: var(--link-color); }
+.timelineCompany { margin: -.25rem 0 .75rem; font-weight: 500; color: var(--off-black); }
+.timelineList { margin: 0 0 1rem; padding-left: 1.1rem; }
+.timelineList li { margin-bottom: .35rem; }
+.certTitle { margin: .5rem 0 1rem; }
+.certList { margin: 0; padding-left: 1.1rem; }
+.certList li { margin-bottom: .5rem; }

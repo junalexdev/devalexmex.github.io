@@ -33,7 +33,7 @@ function RichText({ text }: { text: string }) {
 
 export default function Home() {
   const posts = getAllPosts();
-  const { about, talk, projects, bio, media, research } = site;
+  const { about, talk, projects, experience, certifications, bio, media, research } = site;
   const { video } = site;
   // Sin video, la sección solo aparece en desarrollo para ver el espacio reservado.
   const showVideo = hasVideo() || process.env.NODE_ENV !== "production";
@@ -52,7 +52,14 @@ export default function Home() {
         jobTitle: about.headline,
         url: site.url,
         image: about.photo ? `${site.url}${about.photo}` : undefined,
-        knowsAbout: ["Desarrollo web", "Desarrollo de software", "Ciberseguridad", "Desarrollo seguro", "Soporte técnico"],
+        knowsAbout: ["Desarrollo web", "Desarrollo de software", "Ciberseguridad", "Desarrollo seguro", "Soporte técnico", "Soporte de sistemas en hotelería", "Oracle OPERA PMS", "Oracle MICROS POS"],
+        hasCredential: certifications.map((c) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: c.name,
+          credentialCategory: "certification",
+          recognizedBy: { "@type": "Organization", name: c.issuer },
+          dateCreated: c.date,
+        })),
         worksFor: { "@id": `${site.url}/#business` },
         sameAs: about.socials.filter((s) => s.kind !== "whatsapp").map((s) => s.href),
       },
@@ -242,6 +249,46 @@ export default function Home() {
                 </article>
               ))}
             </div>
+          </Section>
+        )}
+
+        {/* Experiencia */}
+        {experience.length > 0 && (
+          <Section id="experiencia">
+            <h2>Experiencia</h2>
+            <p className={styles.intro}>
+              Soporte de sistemas en hotelería, soporte técnico y desarrollo web, con certificaciones en redes y ciberseguridad.
+            </p>
+            <ol className={styles.timeline}>
+              {experience.map((e) => (
+                <li key={e.company + e.start} className={styles.timelineItem}>
+                  <p className={styles.projectKind}>
+                    <time dateTime={e.start}>{e.period}</time> · {e.place}
+                  </p>
+                  <h3 className={styles.projectTitle}>{e.role}</h3>
+                  <p className={styles.timelineCompany}>{e.company}</p>
+                  <p className={styles.projectText}>{e.summary}</p>
+                  <ul className={styles.timelineList}>
+                    {e.highlights.map((h) => <li key={h}>{h}</li>)}
+                  </ul>
+                  <ul className={styles.projectTags} aria-label="Herramientas">
+                    {e.tags.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+            {certifications.length > 0 && (
+              <>
+                <h3 className={styles.certTitle}>Certificaciones</h3>
+                <ul className={styles.certList}>
+                  {certifications.map((c) => (
+                    <li key={c.name}>
+                      <strong>{c.name}</strong> · {c.issuer} · <time dateTime={c.date}>{c.date.split("-").reverse().join("/")}</time>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </Section>
         )}
 
