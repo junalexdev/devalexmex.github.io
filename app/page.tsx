@@ -8,8 +8,9 @@ import AppLink from "@/components/AppLink";
 import ReadAloud from "@/components/ReadAloud";
 import SocialIcon from "@/components/SocialIcon";
 import VideoIntro from "@/components/VideoIntro";
+import BookSection from "@/components/BookSection";
 import { getAllPosts } from "@/lib/posts";
-import { hasVideo, navItems, site } from "@/lib/site";
+import { hasBook, hasVideo, navItems, site } from "@/lib/site";
 import styles from "./page.module.css";
 
 export const revalidate = 300; // ISR: la portada se regenera como máximo cada 5 min
@@ -38,6 +39,8 @@ export default function Home() {
   // Sin video, la sección solo aparece en desarrollo para ver el espacio reservado.
   const showVideo = hasVideo() || process.env.NODE_ENV !== "production";
   const videoPoster = video.poster || (video.youtubeId ? `https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg` : `${site.url}${about.photo}`);
+  const { book } = site;
+  const showBook = hasBook() || process.env.NODE_ENV !== "production";
   const initials = site.name.split(" ").filter((w) => !w.endsWith(".")).map((w) => w[0]).join("").slice(0, 2);
 
   // Datos estructurados para Google: quién eres, qué ofreces y dónde.
@@ -91,6 +94,23 @@ export default function Home() {
               ? { embedUrl: `https://www.youtube.com/embed/${video.youtubeId}` }
               : { contentUrl: `${site.url}${video.src}` }),
             author: { "@id": `${site.url}/#person` },
+          }]
+        : []),
+      // Libro
+      ...(hasBook()
+        ? [{
+            "@type": "Book",
+            name: book.title,
+            ...(book.subtitle ? { alternativeHeadline: book.subtitle } : {}),
+            description: book.paragraphs[0],
+            author: { "@id": `${site.url}/#person` },
+            inLanguage: book.details.language,
+            url: `${site.url}/#libro`,
+            ...(book.cover ? { image: `${site.url}${book.cover}` } : {}),
+            ...(book.details.isbn ? { isbn: book.details.isbn } : {}),
+            ...(book.details.pages ? { numberOfPages: book.details.pages } : {}),
+            ...(book.details.published ? { datePublished: book.details.published } : {}),
+            ...(book.details.formats.length ? { bookFormat: book.details.formats.map((f) => /kindle|digital|ebook|pdf/i.test(f) ? "https://schema.org/EBook" : /audio/i.test(f) ? "https://schema.org/AudiobookFormat" : "https://schema.org/Paperback") } : {}),
           }]
         : []),
       // Proyectos de software propios (los que tienen repositorio de código)
@@ -289,6 +309,14 @@ export default function Home() {
                 </ul>
               </>
             )}
+          </Section>
+        )}
+
+        {/* Libro */}
+        {showBook && (
+          <Section id="libro">
+            <h2>Mi libro</h2>
+            <BookSection book={book} author="Alexander Atarama" />
           </Section>
         )}
 

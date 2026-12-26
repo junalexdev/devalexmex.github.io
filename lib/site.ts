@@ -72,6 +72,37 @@ export const site = {
     uploadDate: "", // AAAA-MM-DD
   },
 
+  /**
+   * Libro (sección "Mi libro"). Mientras title esté vacío, la sección solo se ve en desarrollo.
+   * status: "publicado" | "preventa" | "proximamente".
+   */
+  book: {
+    title: "Seguro en la era de la IA",
+    subtitle: "Lo que viene en ciberseguridad en 2027 y cómo protegerte",
+    status: "proximamente" as "publicado" | "preventa" | "proximamente",
+    /** 2–3 párrafos: de qué trata y a quién ayuda. */
+    paragraphs: [
+      "Estafas con voces clonadas, mensajes falsos sin una sola falta de ortografía y programas que actúan por su cuenta: la inteligencia artificial cambió la forma de engañarnos, y también la de defendernos.",
+      "Estoy escribiendo una guía de ciberseguridad para personas, familias y pequeños negocios de México. Sin tecnicismos, con casos documentados, fuentes a la vista y acciones concretas al final de cada capítulo.",
+    ] as string[],
+    /** Lo que aprenderá el lector (viñetas). */
+    learn: [
+      "Reconocer estafas con voz clonada, mensajes, correos y códigos QR falsos",
+      "Usar asistentes y agentes de IA sin entregarles las llaves de tu vida digital",
+      "Proteger tus cuentas, tus aparatos y tu dinero con medidas sencillas",
+      "Saber qué hacer, paso a paso, si ya caíste en un fraude",
+    ] as string[],
+    cover: "", // portada vertical, p. ej. "/images/libro-portada.jpg" (proporción 2:3)
+    ctas: [] as Cta[], // p. ej. { label: "Comprar en Amazon", href: "https://..." }
+    details: {
+      published: "", // AAAA-MM-DD
+      pages: 0,
+      isbn: "",
+      formats: [] as string[], // p. ej. ["Kindle", "Pasta blanda"]
+      language: "es",
+    },
+  },
+
   writing: {
     /** Artículos que se muestran en la portada; el resto queda en /escritos. */
     homeLimit: 3,
@@ -176,6 +207,11 @@ export function hasVideo() {
   return Boolean(site.video.youtubeId || site.video.src);
 }
 
+/** ¿Ya hay libro cargado? */
+export function hasBook() {
+  return Boolean(site.book.title);
+}
+
 /** Menú lateral: solo las secciones que tienen contenido. */
 export function navItems() {
   const items = [
@@ -185,6 +221,7 @@ export function navItems() {
     { id: "talk", label: "Charla", on: !!site.talk },
     { id: "proyectos", label: "Proyectos", on: site.projects.length > 0 },
     { id: "experiencia", label: "Experiencia", on: site.experience.length > 0 },
+    { id: "libro", label: "Libro", on: hasBook() },
     { id: "bio", label: "Biografía", on: site.bio.length > 0 },
     { id: "media", label: "Medios", on: site.media.items.length > 0 },
     { id: "research", label: "Investigación", on: !!site.research },

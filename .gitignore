@@ -5,3 +5,6 @@ out
 .env
 next-env.d.ts
 *.tsbuildinfo
+
+# Borrador del libro: privado, nunca se sube al repo público
+/libro/
