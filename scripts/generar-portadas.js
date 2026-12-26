@@ -45,6 +45,10 @@ const icons = {
     <path d="M180 22 L342 312 H18 Z" fill="${BLUE}" fill-opacity=".16" stroke="${CYAN}" stroke-width="12" stroke-linejoin="round"/>
     <rect x="166" y="112" width="28" height="118" rx="14" fill="${WHITE}"/>
     <circle cx="180" cy="270" r="17" fill="${WHITE}"/>`,
+  voice: `
+    <path d="M60 30 H300 A40 40 0 0 1 340 70 V220 A40 40 0 0 1 300 260 H170 L95 330 V260 H60 A40 40 0 0 1 20 220 V70 A40 40 0 0 1 60 30 Z" fill="${BLUE}" fill-opacity=".16" stroke="${CYAN}" stroke-width="12" stroke-linejoin="round"/>
+    ${[[80, 24], [120, 62], [160, 38], [200, 78], [240, 46], [280, 20]].map(([x, h], i) => `
+      <line x1="${x}" y1="${145 - h}" x2="${x}" y2="${145 + h}" stroke="${i % 2 ? WHITE : CYAN}" stroke-width="16" stroke-linecap="round"/>`).join("")}`,
 };
 
 // Trazos de circuito decorativos, como los del logo
@@ -99,6 +103,8 @@ const covers = [
     lines: ["¿Tu página web", "es segura?"], highlight: "segura?", subtitle: "7 señales y herramientas gratis" },
   { slug: "errores-de-ciberseguridad-en-negocios-pequenos", tag: "CIBERSEGURIDAD", icon: "warning",
     lines: ["5 errores de", "ciberseguridad"], highlight: "ciberseguridad", subtitle: "que cometen las pymes en México" },
+  { slug: "estafas-con-voz-clonada-ia", tag: "ADELANTO DEL LIBRO", icon: "voice",
+    lines: ["Estafas con", "voz clonada"], highlight: "voz clonada", subtitle: "Cómo evitarlas y qué decir" },
   // Proyectos (se guardan en public/images/projects)
   { slug: "hardware-guard", dir: "projects", tag: "PROYECTO DE CÓDIGO ABIERTO", icon: "chip",
     lines: ["Hardware", "Guard"], highlight: "Guard", subtitle: "Detecta si cambiaron piezas de tu PC" },

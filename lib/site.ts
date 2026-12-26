@@ -94,6 +94,7 @@ export const site = {
     ] as string[],
     cover: "", // portada vertical, p. ej. "/images/libro-portada.jpg" (proporción 2:3)
     ctas: [] as Cta[], // p. ej. { label: "Comprar en Amazon", href: "https://..." }
+    preview: "/estafas-con-voz-clonada-ia", // capítulo de muestra; vacío = sin botón
     details: {
       published: "", // AAAA-MM-DD
       pages: 0,

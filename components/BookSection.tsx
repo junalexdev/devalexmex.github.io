@@ -22,13 +22,14 @@ export default function BookSection({ book, author }: { book: Book; author: stri
   const { details } = book;
   const published = book.status === "publicado";
   // Mientras no esté a la venta, el botón invita a pedir aviso por WhatsApp.
-  const ctas = book.ctas.length
+  const mainCtas = book.ctas.length
     ? book.ctas
     : empty
       ? [{ label: "Comprar el libro", href: "#libro" }]
       : published
         ? []
         : [{ label: "Avísame cuando salga", href: whatsappLink(`Hola Alexander, avísame cuando salga tu libro "${title}".`) }];
+  const ctas = book.preview ? [...mainCtas, { label: "Lee un capítulo gratis", href: book.preview }] : mainCtas;
   const facts = [
     details.formats.length ? details.formats.join(" · ") : "",
     details.pages ? `${details.pages} páginas` : "",
@@ -75,7 +76,7 @@ export default function BookSection({ book, author }: { book: Book; author: stri
               className={i === 0 ? styles.primary : styles.secondary}
               {...(/^https?:/.test(c.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
-              {c.label} <span aria-hidden>↗</span>
+              {c.label} <span aria-hidden>{c.href.startsWith("/") ? "→" : "↗"}</span>
             </a>
           ))}
         </div>
