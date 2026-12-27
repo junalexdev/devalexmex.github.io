@@ -1,17 +1,15 @@
-import clsx from "clsx";
 import styles from "./AppLink.module.css";
 
-/** Botón con contorno y flecha: "VER EN YOUTUBE →". */
-export default function AppLink({ href, label, neutral = false }: { href: string; label: string; neutral?: boolean }) {
+/** Botón con contorno y flecha: "Ver en YouTube ↗". */
+export default function AppLink({ href, label }: { href: string; label: string }) {
   const external = /^https?:/.test(href);
   return (
     <a
-      className={clsx(styles.appLink, neutral && styles.neutral)}
+      className={styles.appLink}
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
-      {label}
-      <span className={styles.icon} aria-hidden />
+      {label} <span aria-hidden>{external ? "↗" : "→"}</span>
     </a>
   );
 }

@@ -5,6 +5,7 @@ import Analytics from "@/components/Analytics";
 import LanguageSelector from "@/components/LanguageSelector";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./tema-azul.css"; // quita esta línea para volver al naranja
 
 const sans = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-sans", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });

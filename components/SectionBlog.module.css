@@ -9,9 +9,9 @@
 }
 .searchInput {
   width: 100%; padding: .75rem 3rem; font-size: 16px; line-height: 1.5;
-  background: transparent; border: 1px solid rgba(0, 0, 0, .2); border-radius: .75rem;
+  background: transparent; border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
 }
-.searchInput:focus { outline: none; border-color: var(--off-black); }
+.searchInput:focus { outline: none; border-color: var(--link-color); }
 .blogPosts { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2rem; }
 .fadeInArticle { animation: fadeIn .6s ease-in-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }

@@ -1,0 +1,50 @@
+/*
+ * Tema azul: colores y degradados del logo de SoftHard México.
+ * Solo cambia variables. Para volver al naranja, quita su import en app/layout.tsx.
+ */
+:root {
+  --app-color: #f7f9fd;
+  --text-color: #000d20;
+  --off-black: #14233c;
+  --text-secondary: rgba(0, 13, 32, 0.68);
+  --line: rgba(0, 40, 110, 0.15);
+  --line-strong: rgba(0, 40, 110, 0.32);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --tag-color: rgba(0, 72, 216, 0.06);
+
+  --link-color: #0050dc;
+  --link-color-dark: #003ba8;
+  --link-color-lighter: #7db4ff;
+  --accent-tint: rgba(0, 112, 255, 0.07);
+  --accent-border: rgba(0, 112, 255, 0.24);
+
+  /* Degradado de la H del logo. El de los botones es más oscuro para que el texto blanco se lea bien. */
+  --brand-gradient: linear-gradient(165deg, #00a2ff 0%, #0070ff 50%, #0044cc 100%);
+  --btn-bg: linear-gradient(165deg, #006cf0 0%, #0043c8 100%);
+  --btn-bg-hover: linear-gradient(165deg, #0058d0 0%, #0035a4 100%);
+  --btn-shadow: 0 12px 24px -12px rgba(0, 80, 220, 0.65);
+  --icon-bg: var(--brand-gradient);
+  --icon-color: #fff;
+  --icon-border: transparent;
+
+  /* Palabra resaltada de la portada, como "HARD" en el logo */
+  --em-bg: linear-gradient(165deg, #0084ff 10%, #0044cc 90%);
+  --em-clip: text;
+  --em-color: transparent;
+
+  /* Aro de la foto: azul con separación blanca */
+  --ring-border: none;
+  --ring-bg: linear-gradient(115deg, #0040c0 0%, #0078ff 30%, #0050dc 60%, #0038ac 100%);
+  --photo-border: 6px solid #fff;
+
+  /* Bloque oscuro con las líneas de circuito del logo (en celular, solo el resplandor) */
+  --cta-glow: radial-gradient(circle at 90% 10%, rgba(0, 112, 255, 0.38), transparent 55%), var(--navy);
+  --cta-bg: var(--cta-glow);
+}
+@media (min-width: 768px) {
+  :root {
+    --cta-bg:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='110' fill='none' stroke-width='2'%3E%3Cg stroke='%2300a2ff' stroke-opacity='.5'%3E%3Cpath d='M260 38h-70l-24 26h-48'/%3E%3Ccircle cx='112' cy='64' r='6'/%3E%3C/g%3E%3Cg stroke='%230070ff' stroke-opacity='.6'%3E%3Cpath d='M260 14h-36'/%3E%3Ccircle cx='218' cy='14' r='6'/%3E%3Cpath d='M260 60h-44l-20 24h-14'/%3E%3Ccircle cx='176' cy='84' r='6'/%3E%3C/g%3E%3C/svg%3E") no-repeat right bottom,
+      var(--cta-glow);
+  }
+}

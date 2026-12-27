@@ -1,8 +1,4 @@
-.back {
-  position: absolute; top: 32px; left: 32px; display: inline-flex; gap: .5rem; align-items: center;
-  color: #444; text-decoration: none; font-size: 1rem;
-}
-.back:hover { color: #000; }
+.back { composes: back from "../../components/ui.module.css"; }
 .page { max-width: 900px; margin: 0 auto; padding: 6rem var(--mobile-gutter) 15vh; }
 .title { margin-bottom: 1rem; }
 .intro { color: var(--text-secondary); margin-bottom: 3rem; }

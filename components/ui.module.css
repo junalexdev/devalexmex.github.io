@@ -1,0 +1,44 @@
+/*
+ * Modelo visual del sitio: las piezas que se repiten se definen SOLO aquí.
+ * En otros módulos se usan con: composes: primary from "<ruta relativa>/ui.module.css".
+ * Naranja = lo que se puede pulsar y los detalles. Azul marino = bloques oscuros e imágenes.
+ */
+.primary, .secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: 0 1.6rem;
+  border: 1px solid transparent; border-radius: var(--radius-pill); font-size: 1rem; font-weight: 500; text-decoration: none;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.primary { background: var(--btn-bg) border-box; color: #fff; box-shadow: var(--btn-shadow); }
+.primary:hover { transform: translateY(-2px); background: var(--btn-bg-hover) border-box; }
+.secondary { border-color: var(--line-strong); color: var(--off-black); }
+.secondary:hover { transform: translateY(-2px); border-color: var(--link-color); color: var(--link-color); }
+
+/* Enlace de texto con flecha: "Ver servicio →" */
+.textLink { color: var(--link-color); font-size: .95rem; font-weight: 500; text-decoration: none; }
+.textLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.card {
+  border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card-bg);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+/* Etiqueta pequeña en mayúsculas sobre un título */
+.kicker { font-size: .8rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--link-color); }
+/* Aviso con borde redondo: "Próximamente", "Disponible en…" */
+.badge { border: 1px solid var(--accent-border); border-radius: var(--radius-pill); background: var(--accent-tint); font-size: .85rem; font-weight: 500; }
+
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.checks li { position: relative; padding-left: 1.75rem; font-size: 1rem; }
+.checks li::before { content: "✓"; position: absolute; left: 0; color: var(--link-color); font-weight: 700; }
+
+.back {
+  position: absolute; top: 32px; left: 32px; display: inline-flex; gap: .5rem; align-items: center;
+  color: var(--off-black); text-decoration: none; font-size: 1rem;
+}
+.back:hover { color: var(--link-color); }
+
+/* Caja de llamada a la acción */
+.cta { padding: 2rem; border-radius: var(--radius-card); background: var(--cta-bg); color: #fff; box-shadow: var(--shadow); }
+.ctaTitle { font-family: var(--font-serif), serif; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.2; margin-bottom: .75rem; }
+.ctaText { color: rgba(255, 255, 255, .8); margin-bottom: 1.5rem; }
+.ctaNote { margin-top: 1rem; font-size: .85rem; color: rgba(255, 255, 255, .6); }
+@media (max-width: 767px) { .cta { padding: 1.5rem; } }

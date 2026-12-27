@@ -1,7 +1,7 @@
 .masonryGrid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2rem; }
 .mediaLink {
-  display: flex; flex-direction: column; padding: .75rem; height: 100%;
-  border: 1px solid var(--line); border-radius: .5rem; color: inherit; text-decoration: none;
+  display: flex; flex-direction: column; padding: 1.25rem; height: 100%;
+  border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card-bg); color: inherit; text-decoration: none;
   transition: all .2s ease-in-out; animation: fadeIn .6s ease-in-out;
 }
 .mediaLink:hover { background: var(--accent-tint); border-color: var(--accent-border); }

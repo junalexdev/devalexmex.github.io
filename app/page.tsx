@@ -7,10 +7,13 @@ import SectionMedia from "@/components/SectionMedia";
 import AppLink from "@/components/AppLink";
 import ReadAloud from "@/components/ReadAloud";
 import SocialIcon from "@/components/SocialIcon";
+import ServiceIcon from "@/components/ServiceIcon";
 import VideoIntro from "@/components/VideoIntro";
 import BookSection from "@/components/BookSection";
+import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
 import { hasBook, hasVideo, navItems, site } from "@/lib/site";
+import { services } from "@/lib/services";
 import styles from "./page.module.css";
 
 export const revalidate = 300; // ISR: la portada se regenera como máximo cada 5 min
@@ -34,7 +37,7 @@ function RichText({ text }: { text: string }) {
 
 export default function Home() {
   const posts = getAllPosts();
-  const { about, talk, projects, experience, certifications, bio, media, research } = site;
+  const { about, talk, projects, bio, media, research } = site;
   const { video } = site;
   // Sin video, la sección solo aparece en desarrollo para ver el espacio reservado.
   const showVideo = hasVideo() || process.env.NODE_ENV !== "production";
@@ -55,14 +58,7 @@ export default function Home() {
         jobTitle: about.headline,
         url: site.url,
         image: about.photo ? `${site.url}${about.photo}` : undefined,
-        knowsAbout: ["Desarrollo web", "Desarrollo de software", "Ciberseguridad", "Desarrollo seguro", "Soporte técnico", "Soporte de sistemas en hotelería", "Oracle OPERA PMS", "Oracle MICROS POS"],
-        hasCredential: certifications.map((c) => ({
-          "@type": "EducationalOccupationalCredential",
-          name: c.name,
-          credentialCategory: "certification",
-          recognizedBy: { "@type": "Organization", name: c.issuer },
-          dateCreated: c.date,
-        })),
+        knowsAbout: ["Desarrollo web", "Desarrollo de software", "Ciberseguridad", "Desarrollo seguro", "Soporte técnico"],
         worksFor: { "@id": `${site.url}/#business` },
         sameAs: about.socials.filter((s) => s.kind !== "whatsapp").map((s) => s.href),
       },
@@ -216,6 +212,26 @@ export default function Home() {
           </Section>
         )}
 
+        {/* Servicios */}
+        <Section id="servicios">
+          <h2>Servicios</h2>
+          <p className={styles.intro}>
+            Lo que puedo hacer por tu negocio, en todo México y el mundo, con la seguridad como parte de cada proyecto.
+          </p>
+          <ul className={styles.serviceGrid}>
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/servicios/${s.slug}`} className={styles.serviceCard}>
+                  <span className={styles.serviceIcon}><ServiceIcon icon={s.icon} /></span>
+                  <h3 className={styles.serviceTitle}>{s.name}</h3>
+                  <p className={styles.serviceText}>{s.summary}</p>
+                  <span className={styles.serviceMore}>Ver servicio <span aria-hidden>→</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         {/* Escritos */}
         <Section id="writing">
           <h2>Escritos</h2>
@@ -269,46 +285,6 @@ export default function Home() {
                 </article>
               ))}
             </div>
-          </Section>
-        )}
-
-        {/* Experiencia */}
-        {experience.length > 0 && (
-          <Section id="experiencia">
-            <h2>Experiencia</h2>
-            <p className={styles.intro}>
-              Soporte de sistemas en hotelería, soporte técnico y desarrollo web, con certificaciones en redes y ciberseguridad.
-            </p>
-            <ol className={styles.timeline}>
-              {experience.map((e) => (
-                <li key={e.company + e.start} className={styles.timelineItem}>
-                  <p className={styles.projectKind}>
-                    <time dateTime={e.start}>{e.period}</time> · {e.place}
-                  </p>
-                  <h3 className={styles.projectTitle}>{e.role}</h3>
-                  <p className={styles.timelineCompany}>{e.company}</p>
-                  <p className={styles.projectText}>{e.summary}</p>
-                  <ul className={styles.timelineList}>
-                    {e.highlights.map((h) => <li key={h}>{h}</li>)}
-                  </ul>
-                  <ul className={styles.projectTags} aria-label="Herramientas">
-                    {e.tags.map((t) => <li key={t}>{t}</li>)}
-                  </ul>
-                </li>
-              ))}
-            </ol>
-            {certifications.length > 0 && (
-              <>
-                <h3 className={styles.certTitle}>Certificaciones</h3>
-                <ul className={styles.certList}>
-                  {certifications.map((c) => (
-                    <li key={c.name}>
-                      <strong>{c.name}</strong> · {c.issuer} · <time dateTime={c.date}>{c.date.split("-").reverse().join("/")}</time>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
           </Section>
         )}
 
