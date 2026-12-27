@@ -26,6 +26,7 @@
   --ring-border: 1px dashed var(--link-color-lighter);
   --ring-bg: none;
   --photo-border: none;
+  --hero-lines: none;
   --cta-bg: var(--navy);
   --radius-card: 1.25rem;
   --radius-chip: .4rem;

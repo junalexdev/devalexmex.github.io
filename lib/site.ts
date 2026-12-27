@@ -41,7 +41,7 @@ export const site = {
     statement: "Construyo páginas web y software *seguros* desde la primera línea de código.",
     intro:
       "Ingeniero al frente de SoftHard México: sitios web, sistemas a medida y soporte técnico para negocios de todo México y otros países, con ciberseguridad aplicada para proteger tus datos y los de tus clientes.",
-    skills: ["Desarrollo web", "Software a medida", "Ciberseguridad", "Next.js", "React", "TypeScript", "JavaScript"],
+    skills: ["Next.js", "React", "TypeScript", "JavaScript"],
     ctas: [
       { label: "Cotiza tu proyecto", href: "https://wa.me/529986547219?text=Hola%20Alexander%2C%20quiero%20cotizar%20un%20proyecto" },
       { label: "Ver proyectos", href: "#proyectos" },

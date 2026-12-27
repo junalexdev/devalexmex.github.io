@@ -37,6 +37,9 @@
   --ring-bg: linear-gradient(115deg, #0040c0 0%, #0078ff 30%, #0050dc 60%, #0038ac 100%);
   --photo-border: 6px solid #fff;
 
+  /* Líneas de circuito que salen de la foto, como en el logo (solo en pantallas anchas) */
+  --hero-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='220' fill='none' stroke-width='2'%3E%3Cg stroke='%2300a2ff' stroke-opacity='.6'%3E%3Cpath d='M0 46h132l20-24h40'/%3E%3Ccircle cx='198' cy='22' r='6'/%3E%3Cpath d='M0 112h152l18 20h42'/%3E%3Ccircle cx='218' cy='132' r='6'/%3E%3C/g%3E%3Cg stroke='%230060e6' stroke-opacity='.4'%3E%3Cpath d='M0 78h164'/%3E%3Ccircle cx='170' cy='78' r='6'/%3E%3Cpath d='M0 144h122l16 18h28'/%3E%3Ccircle cx='172' cy='162' r='6'/%3E%3Cpath d='M0 176h112l14 18h12'/%3E%3Ccircle cx='144' cy='194' r='6'/%3E%3C/g%3E%3C/svg%3E") no-repeat;
+
   /* Bloque oscuro con las líneas de circuito del logo (en celular, solo el resplandor) */
   --cta-glow: radial-gradient(circle at 90% 10%, rgba(0, 112, 255, 0.38), transparent 55%), var(--navy);
   --cta-bg: var(--cta-glow);

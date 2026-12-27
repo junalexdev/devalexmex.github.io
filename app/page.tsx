@@ -148,9 +148,6 @@ export default function Home() {
                 )}
               </p>
               <p className={styles.aboutIntro}>{about.intro}</p>
-              <ul className={styles.skills} aria-label="Servicios y tecnologías" data-no-read>
-                {about.skills.map((s) => <li key={s}>{s}</li>)}
-              </ul>
               <div className={styles.heroActions} data-no-read>
                 {about.ctas.map((c, i) => {
                   const external = /^https?:/.test(c.href);
@@ -166,6 +163,9 @@ export default function Home() {
                   );
                 })}
               </div>
+              <ul className={styles.skills} aria-label="Tecnologías" data-no-read>
+                {about.skills.map((s) => <li key={s}>{s}</li>)}
+              </ul>
               <div className={styles.listen}><ReadAloud targetId="about-text" /></div>
             </div>
             <div className={styles.photoColumn}>
